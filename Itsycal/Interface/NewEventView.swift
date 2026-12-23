@@ -275,10 +275,10 @@ struct NewEventView: View {
         VStack(spacing: 0) {
             Form {
                 Section {
-                    TextField("", text: $event.title, prompt: Text(L("New Event")))
+                    TextField("", text: $event.title, prompt: Text(L("New Event")).foregroundStyle(.tertiary))
                         .font(.title3.weight(.semibold))
                         .focused($isTitleFocused)
-                    TextField("", text: $event.location, prompt: Text(L("Add Location or Video Call")))
+                    TextField("", text: $event.location, prompt: Text(L("Add Location or Video Call")).foregroundStyle(.tertiary))
                 }
                 .labelsHidden()
                 Section {
@@ -336,7 +336,7 @@ struct NewEventView: View {
                             }
                         }
                         .accessibilityLabel(L("Add Notes"))
-                    TextField("", text: $event.url, prompt: Text(L("Add URL")))
+                    TextField("", text: $event.url, prompt: Text(L("Add URL")).foregroundStyle(.tertiary))
                 }
                 .labelsHidden()
             }

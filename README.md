@@ -1,8 +1,18 @@
+<img src="assets/icon.png" width="128" height="128" alt="">
+
 # ItsycalPlus
 
 A small calendar for your Mac's menu bar, with a macOS look.
 
 ItsycalPlus is based on [Itsycal](https://www.mowglii.com/itsycal/) by Sanjay Madan. It keeps Itsycal's event engine and has a new interface written in SwiftUI. It's a separate app: it doesn't replace Itsycal, share its settings or get its updates.
+
+[**Download for your Mac**](https://github.com/NoviZXC/ItsycalPlus/releases/latest) (macOS 27, Apple silicon)
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/panel-dark.png"><img src="assets/panel.png" alt="The panel with the month, the next events and the details of a meeting" width="720"></picture>
+  <br>
+  <sub>All screenshots use made-up events.</sub>
+</p>
 
 ## Features
 
@@ -14,7 +24,20 @@ ItsycalPlus is based on [Itsycal](https://www.mowglii.com/itsycal/) by Sanjay Ma
 - A timer, week numbers, highlighted days, colored dots and three sizes.
 - Light and dark appearance, in English, Czech, French, German, Italian, Korean, Simplified Chinese and Spanish.
 
-ItsycalPlus needs macOS 27.
+- Private: your events stay on your Mac. ItsycalPlus doesn't connect to the internet.
+
+| New event | Settings |
+|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/new-event-dark.png"><img src="assets/new-event.png" alt="The form for a new event" width="420"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/settings-dark.png"><img src="assets/settings.png" alt="The Menu Bar settings" width="420"></picture> |
+
+## Installing
+
+1. Download the ZIP from the [latest release](https://github.com/NoviZXC/ItsycalPlus/releases/latest) and extract it.
+2. Drag **ItsycalPlus.app** into **Applications** and open it.
+3. The app isn't notarized by Apple, so macOS blocks it the first time. If you trust it, choose **Open Anyway** in **System Settings → Privacy & Security**.
+4. Allow access to your calendars when it asks. For reminders, choose **Show Reminders…** in **Settings → Events**.
+
+ItsycalPlus doesn't update itself. New versions are in [Releases](https://github.com/NoviZXC/ItsycalPlus/releases), and macOS may ask for access to your calendars again after an update.
 
 ## Keyboard shortcuts
 
@@ -48,4 +71,4 @@ See [BUILD.md](BUILD.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Debug builds ca
 
 ## License
 
-[MIT](LICENSE.txt). Itsycal is © Sanjay Madan.
+[MIT](LICENSE.txt). Itsycal and the app icon are by Sanjay Madan. The app includes [MASShortcut](https://github.com/cocoabits/MASShortcut); see [Licenses.txt](Itsycal/Licenses.txt).

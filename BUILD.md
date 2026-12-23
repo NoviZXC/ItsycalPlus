@@ -6,6 +6,10 @@ This project uses a Local.xcconfig file to handle code signing so that signing i
 cp Local.xcconfig.example Local.xcconfig
 ```
 
+### Package a release
+
+`scripts/package-release.sh` builds the app with an ad hoc signature and writes the ZIP and its checksum to `dist/`.
+
 ### Build and Notarize
 
 1. In Xcode, choose Product > Archive
