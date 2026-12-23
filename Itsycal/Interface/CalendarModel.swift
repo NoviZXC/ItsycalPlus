@@ -363,11 +363,23 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
         #if DEBUG
         if SampleData.isEnabled { return }
         #endif
+        selectCalendarsOnFirstLaunch()
         events = (eventCenter.filteredEventsForDate() as? [Date: [EventInfo]]) ?? [:]
         updateOverdue()
         now = Date()
         eventsRevision += 1
         onEventsChanged()
+    }
+
+    /// Show every calendar until the user selects some in Settings, or the
+    /// agenda would start empty.
+    private func selectCalendarsOnFirstLaunch() {
+        let key = "SelectedCalendars"
+        guard UserDefaults.standard.object(forKey: key) == nil, eventCenter.calendarAccessGranted else { return }
+        let calendars = (eventCenter.sourcesAndCalendars() ?? []).compactMap { ($0 as? CalendarInfo)?.calendar.calendarIdentifier }
+        guard !calendars.isEmpty else { return }
+        UserDefaults.standard.set(calendars, forKey: key)
+        eventCenter.refetchAll()
     }
 
     func fetchStartDate() -> MoDate { firstDate }
