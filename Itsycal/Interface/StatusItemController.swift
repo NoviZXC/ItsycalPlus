@@ -200,7 +200,7 @@ enum MenuBarIcon {
         var parts: [NSImage] = []
         if meeting, let camera = symbol("video.fill", size: 11) { parts.append(camera) }
         if style == .calendar {
-            if let calendar = symbol("\(day).calendar", size: 14) { parts.append(calendar) }
+            if let calendar = symbol("\(day).calendar", size: 15.5) { parts.append(calendar) }
             // The day is already in the calendar, so it's not repeated.
             if let textWithoutDay { parts.append(label(textWithoutDay.replacingOccurrences(of: ",", with: ""))) }
         } else {

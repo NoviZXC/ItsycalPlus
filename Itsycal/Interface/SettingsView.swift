@@ -226,7 +226,7 @@ private struct MenuBarPane: View {
                             Text(title(style))
                         } icon: {
                             if let image = MenuBarIcon.image(day: 23, text: "23", textWithoutDay: nil, style: style, meeting: false) {
-                                Image(nsImage: image)
+                                Image(nsImage: image).frame(width: 26)
                             }
                         }
                         .tag(style.rawValue)
