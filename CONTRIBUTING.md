@@ -1,10 +1,10 @@
-# Contributing to Itsycal
+# Contributing to ItsycalPlus
 
 Thank you for your interest in contributing!
 
 ## Setting Up Code Signing
 
-Itsycal uses a local xcconfig file to manage code signing so that your
+ItsycalPlus uses a local xcconfig file to manage code signing so that your
 personal signing settings are never committed to the repository.
 
 Before opening `Itsycal.xcodeproj`, copy the example config:

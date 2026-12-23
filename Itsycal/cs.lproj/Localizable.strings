@@ -26,7 +26,7 @@
 "15 minutes before" = "15 minut předem";
 "30 minutes before" = "30 minut předem";
 "31 days" = "31 dnů";
-"About Itsycal" = "O aplikaci Itsycal";
+"About ItsycalPlus" = "O aplikaci ItsycalPlus";
 /* About prefs tab label */
 "About" = "O aplikaci";
 "Add Location or Video Call" = "Přidejte místo nebo videohovor";
@@ -38,22 +38,18 @@
 "Appearance" = "Vzhled";
 "Are you sure you want to delete this event?" = "Opravdu chcete tuto událost smazat?";
 "At time of event" = "V čase události";
-"Automatically check for updates" = "Automaticky vyhledávat aktualizace";
 "Beep beep on the hour" = "Zapípat každou hodinu";
 "Below menu bar icon" = "Pod ikonou v řádku nabídek";
 "Calendar" = "Kalendář";
 "Calendar access denied.
 
-Itsycal is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "Přístup ke kalendáři byl odepřen.
+ItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "Přístup ke kalendáři byl odepřen.
 
-Itsycal je užitečnější, pokud může zobrazovat události z vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře";
+ItsycalPlus je užitečnější, pokud může zobrazovat události z vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře";
 "Calendar access was denied." = "Přístup ke kalendáři byl odepřen.";
-/* Accessibility description for menu bar icon showing a grid of days */
-"Calendar grid" = "Mřížka kalendáře";
 "Cancel" = "Zrušit";
 /* Timer menu item; %@ is the time left, like 7:42 */
 "Cancel: %@" = "Zrušit: %@";
-"Check for Updates…" = "Vyhledat aktualizace…";
 /* Accessibility label for a reminder's checkbox in the event list */
 "Completed" = "Vyřízeno";
 "Copy" = "Kopírovat";
@@ -67,7 +63,6 @@ Itsycal je užitečnější, pokud může zobrazovat události z vašich kalend
 "Delete Only This Event" = "Smazat pouze tuto událost";
 "Delete This Event" = "Smazat tuto událost";
 "Do you want to delete this and all future occurrences of this event, or only the selected occurrence?" = "Chcete smazat všechny výskyty této události nebo pouze vybranou událost?";
-"Donate" = "Darovat";
 "End Repeat:" = "Konec opakování:";
 "Ends:" = "Končí:";
 "Event List" = "Seznam událostí";
@@ -84,7 +79,6 @@ Itsycal je užitečnější, pokud může zobrazovat události z vašich kalend
 /* Accessibility description for menu bar icon with the date in a filled square */
 "Filled date" = "Datum s výplní";
 "First day of week:" = "První den týdne:";
-"Follow" = "Sledovat";
 "Friday" = "pátek";
 /* General prefs tab label */
 "General" = "Obecné";
@@ -94,15 +88,8 @@ Itsycal je užitečnější, pokud může zobrazovat události z vašich kalend
 "Help…" = "Nápověda…";
 "Hide icon" = "Skrýt ikonu";
 "Highlight:" = "Zvýraznit:";
-"Itsycal cannot create a new event unless there is at least one calendar you have permission to modify." = "Itsycal nemůže vytvořit novou událost, pokud nemáte oprávnění k úpravám alespoň v jednom kalendáři.";
-/* Accessibility description for menu bar icon showing the Itsycal face */
-"Itsycal face" = "Obličej Itsycal";
-"Itsycal is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "Itsycal je užitečnější, pokud mu povolíte přidávat události do vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře.";
-"Itsycal must be run from the Applications folder in order to work properly.
-
-Please quit Itsycal, move it to the Applications folder, and relaunch." = "Má-li Itsycal fungovat správně, je nutné jej spustit ze složky „Aplikace“.
-
-Ukončete prosím Itsycal, přesuňte jej do složky „Aplikace“ a znovu jej spusťte.";
+"ItsycalPlus cannot create a new event unless there is at least one calendar you have permission to modify." = "ItsycalPlus nemůže vytvořit novou událost, pokud nemáte oprávnění k úpravám alespoň v jednom kalendáři.";
+"ItsycalPlus is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "ItsycalPlus je užitečnější, pokud mu povolíte přidávat události do vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře.";
 /* Button in the event popover that joins the event's video meeting (Zoom, Teams, etc.) */
 "Join" = "Připojit";
 "Keyboard shortcut" = "Klávesová zkratka";
@@ -116,12 +103,9 @@ Ukončete prosím Itsycal, přesuňte jej do složky „Aplikace“ a znovu jej
 /* Medium text size */
 "Medium" = "Střední";
 "Menu Bar" = "Řádek nabídek";
-/* Accessibility label for menu bar datetime pattern text field */
-"Menu bar date and time pattern" = "Formát data a času v řádku nabídek";
 /* Accessibility label for menu bar icon picker */
 "Menu bar icon" = "Ikona v řádku nabídek";
 "Monday" = "pondělí";
-"Move Itsycal to the Applications folder" = "Přesuňte Itsycal do složky Aplikace";
 /* Repeat ends never */
 "Never" = "Nikdy";
 "New Event" = "Nová událost";
@@ -140,11 +124,11 @@ Ukončete prosím Itsycal, přesuňte jej do složky „Aplikace“ a znovu jej
 "Outlined date" = "Datum s obrysem";
 /* Heading of the agenda's section of overdue reminders */
 "Overdue" = "Po termínu";
-/* Tooltip for the pin button, which keeps Itsycal's window open */
-"Pin Itsycal" = "Přišpendlit Itsycal";
+/* Tooltip for the pin button, which keeps ItsycalPlus's window open */
+"Pin ItsycalPlus" = "Přišpendlit ItsycalPlus";
 /* Tooltip for the calendar's button that shows the previous month */
 "Previous Month" = "Předchozí měsíc";
-"Quit Itsycal" = "Ukončit Itsycal";
+"Quit ItsycalPlus" = "Ukončit ItsycalPlus";
 /* Heading in Settings before reminders access is granted */
 "Reminders" = "Připomínky";
 "Reminders access denied. You can change this setting in System Settings › Privacy & Security › Reminders" = "Přístup k připomínkám byl odepřen. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Připomínky";
@@ -188,11 +172,15 @@ Ukončete prosím Itsycal, přesuňte jej do složky „Aplikace“ a znovu jej
 "Today" = "Dnes";
 "Top right of screen" = "Vpravo nahoře na obrazovce";
 "Tuesday" = "úterý";
-/* Tooltip for the pin button while Itsycal is pinned */
-"Unpin Itsycal" = "Odšpendlit Itsycal";
+/* Tooltip for the pin button while ItsycalPlus is pinned */
+"Unpin ItsycalPlus" = "Odšpendlit ItsycalPlus";
 "Use colored dots" = "Používat barevné tečky";
 "Wednesday" = "středa";
 "Window position:" = "Umístění okna:";
 "You're deleting an event." = "Mažete událost.";
 /* Spanning event ends */
 "ends" = "končí";
+/* New in ItsycalPlus */
+"Add Alert" = "Přidat upozornění";
+"Based on Itsycal by Sanjay Madan" = "Založeno na Itsycal od Sanjaye Madana";
+"Open System Settings…" = "Otevřít Nastavení systému…";

@@ -2,8 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>ATSApplicationFontsPath</key>
-	<string>Fonts</string>
 	<key>CFBundleAllowMixedLocalizations</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -30,10 +28,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.mowglii.ItsycalApp</string>
+			<string>io.github.novizxc.ItsycalPlus</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>itsycal</string>
+				<string>itsycalplus</string>
 			</array>
 		</dict>
 	</array>
@@ -46,24 +44,14 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Itsycal uses AppleEvents to open your calendar app to the selected day. You can change this setting in System Settings › Privacy &amp; Security › Automation</string>
+	<string>ItsycalPlus uses AppleEvents to open your calendar app to the selected day. You can change this setting in System Settings › Privacy &amp; Security › Automation</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Itsycal is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy &amp; Security › Calendars</string>
+	<string>ItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy &amp; Security › Calendars</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>Itsycal can display your reminders alongside your events. You can change this setting in System Settings › Privacy &amp; Security › Reminders</string>
+	<string>ItsycalPlus can display your reminders alongside your events. You can change this setting in System Settings › Privacy &amp; Security › Reminders</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2012 − 2026 mowglii.com</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
-	<key>SUAllowsAutomaticUpdates</key>
-	<false/>
-	<key>SUEnableAutomaticChecks</key>
-	<true/>
-	<key>SUFeedURL</key>
-	<string>https://s3.amazonaws.com/itsycal/itsycal.xml</string>
-	<key>SUPublicEDKey</key>
-	<string>TxKIjUS10OYKgZaAQlRvDjFNEc28hG82wtRWlcNUYSc=</string>
-	<key>SUScheduledCheckInterval</key>
-	<real>345600</real>
 </dict>
 </plist>
