@@ -115,6 +115,11 @@ enum SampleData {
         add(4, "Hike", family, hour: 8, minutes: 240)
         add(-3, "Lunch", home, hour: 13)
         add(-6, "Workshop", work, hour: 9, minutes: 300)
+        for day in -28..<28 where day != 0 {
+            let weekday = calendar.component(.weekday, from: calendar.date(byAdding: .day, value: day, to: today)!)
+            if (2...6).contains(weekday) { add(day, "Stand-up", work, hour: 9, minutes: 15) }
+            if weekday % 3 == 0 { add(day, "Gym", home, hour: 7) }
+        }
         add(9, "Trip", family, days: 5)
         add(11, "Call", work, hour: 11)
         return result

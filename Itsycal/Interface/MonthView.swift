@@ -155,20 +155,15 @@ private struct DayCell: View, Equatable {
     }
 
     var body: some View {
-        VStack(spacing: 1) {
+        VStack(spacing: 1.5) {
             Text("\(date.day)")
-                .font(.system(size: metrics.fontSize, weight: isToday ? .bold : .medium).monospacedDigit())
+                .font(.system(size: metrics.fontSize, weight: isToday ? .semibold : .medium).monospacedDigit())
                 .foregroundStyle(isToday ? AnyShapeStyle(.white) : isInMonth ? AnyShapeStyle(.primary) : AnyShapeStyle(.tertiary))
                 .frame(width: metrics.daySize, height: metrics.daySize)
                 .background {
                     if isToday { Circle().fill(Color.accentColor) }
-                    else if isSelected { Circle().fill(.primary.opacity(0.14)) }
+                    else if isSelected { Circle().fill(.primary.opacity(0.22)) }
                     else if isHovered { Circle().fill(.primary.opacity(0.07)) }
-                }
-                .overlay {
-                    if isToday && isSelected {
-                        Circle().strokeBorder(.white.opacity(0.9), lineWidth: 1.5).padding(1.5)
-                    }
                 }
             HStack(spacing: 2) {
                 if let dots {
@@ -183,7 +178,10 @@ private struct DayCell: View, Equatable {
             .frame(height: metrics.dotSize)
             .opacity(isInMonth ? 1 : 0.5)
         }
-        .frame(width: metrics.cellWidth, height: metrics.cellHeight)
+        // The space that's left goes under the dots, so they're closer to
+        // their day than to the one below.
+        .padding(.top, 1)
+        .frame(width: metrics.cellWidth, height: metrics.cellHeight, alignment: .top)
         .help(tooltip(for: date))
         .accessibilityElement()
         .accessibilityLabel(accessibilityLabel(for: date))

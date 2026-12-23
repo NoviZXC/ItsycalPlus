@@ -205,9 +205,9 @@ private struct RowsHandle: View {
     var body: some View {
         Capsule()
             .fill(.primary.opacity(isHovered || start != nil ? 0.35 : 0.1))
-            .frame(width: 36, height: 4)
+            .frame(width: 32, height: 3)
             .frame(maxWidth: .infinity)
-            .frame(height: 12)
+            .frame(height: 14)
             .contentShape(.rect)
             .onHover { isHovered = $0 }
             .pointerStyle(.rowResize)

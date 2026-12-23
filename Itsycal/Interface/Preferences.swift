@@ -141,9 +141,9 @@ struct Metrics: Equatable {
     var fontSize: CGFloat = 13
     var titleSize: CGFloat = 17
     var cellWidth: CGFloat = 37
-    var cellHeight: CGFloat = 29
-    var daySize: CGFloat = 23
-    var dotSize: CGFloat = 4
+    var cellHeight: CGFloat = 31
+    var daySize: CGFloat = 22
+    var dotSize: CGFloat = 3.5
     var weekWidth: CGFloat = 24
     /// The most height the panel has with six weeks. The agenda scrolls.
     var maxPanelHeight: CGFloat = 485
@@ -152,9 +152,9 @@ struct Metrics: Equatable {
     init(size: Int) {
         switch size {
         case 0:
-            fontSize = 11; titleSize = 15; cellWidth = 32; cellHeight = 25; daySize = 20; dotSize = 3; weekWidth = 20; maxPanelHeight = 425
+            fontSize = 11; titleSize = 15; cellWidth = 32; cellHeight = 27; daySize = 19; dotSize = 3; weekWidth = 20; maxPanelHeight = 425
         case 2:
-            fontSize = 15; titleSize = 20; cellWidth = 43; cellHeight = 34; daySize = 27; dotSize = 5; weekWidth = 28; maxPanelHeight = 565
+            fontSize = 15; titleSize = 20; cellWidth = 43; cellHeight = 36; daySize = 26; dotSize = 4; weekWidth = 28; maxPanelHeight = 565
         default:
             break
         }
@@ -169,7 +169,7 @@ struct Metrics: Equatable {
     /// The height of everything above the agenda: the month's title, days
     /// of the week, weeks, resize handle and buttons.
     func monthHeight(rows: Int) -> CGFloat {
-        cellHeight * CGFloat(rows) + fontSize * 3 + padding + 56
+        cellHeight * CGFloat(rows) + fontSize * 3 + padding + 58
     }
 
     func font(_ weight: Font.Weight = .regular) -> Font { .system(size: fontSize, weight: weight) }

@@ -262,6 +262,11 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
         return overdue
     }
 
+    private static func sortKey(_ color: NSColor) -> (CGFloat, CGFloat, CGFloat) {
+        guard let color = color.usingColorSpace(.sRGB) else { return (0, 0, 0) }
+        return (color.hueComponent, color.saturationComponent, color.brightnessComponent)
+    }
+
     /// The colors of a day's dots: nil for no dots, or empty for a plain dot.
     func dotColors(on date: MoDate) -> [NSColor]? {
         guard preferences.bool(kShowEventDots) else { return nil }
@@ -291,9 +296,10 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
         }
         if dots.count > 3 {
             dots.sort { ($1.rank, $1.count, $0.index) < ($0.rank, $0.count, $1.index) }
-            dots = dots.prefix(3).sorted { $0.index < $1.index }
+            dots = Array(dots.prefix(3))
         }
-        return dots.map(\.color)
+        // In the same order every day, whatever the order of the events.
+        return dots.map(\.color).sorted { Self.sortKey($0) < Self.sortKey($1) }
     }
 
     func highlight(_ info: EventInfo?) {
