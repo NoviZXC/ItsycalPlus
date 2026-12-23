@@ -126,6 +126,10 @@ static EventMaker EventMakerForEvent(EKEvent *event); // see below
         _queueIsol = dispatch_queue_create("com.mowglii.Itsycal.queueIsol", DISPATCH_QUEUE_SERIAL);
         _queueIsol2 = dispatch_queue_create("com.mowglii.Itsycal.queueIsol2", DISPATCH_QUEUE_SERIAL);
         _store = [EKEventStore new];
+#ifdef DEBUG
+        // Sample data doesn't need access.
+        if (![[NSUserDefaults standardUserDefaults] boolForKey:@"SampleData"])
+#endif
         [_store requestFullAccessToEventsWithCompletion:requestCompletionHandler];
 
         // Refetch everything when the event store has changed.
