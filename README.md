@@ -4,7 +4,9 @@
 
 A small calendar for your Mac's menu bar, with a macOS look.
 
-ItsycalPlus is based on [Itsycal](https://www.mowglii.com/itsycal/) by Sanjay Madan. It keeps Itsycal's event engine and has a new interface written in SwiftUI. It's a separate app: it doesn't replace Itsycal, share its settings or get its updates.
+Click the date in the menu bar to see the month, your next events and your reminders, and join a meeting without opening Calendar.
+
+I'm [Hans Quiroz](https://hansquiroz.com), and I made ItsycalPlus because I wanted [Itsycal](https://www.mowglii.com/itsycal/), Sanjay Madan's menu bar calendar, to look like a part of macOS. I kept the engine that reads your events and rewrote the interface in SwiftUI.
 
 [**Download for your Mac**](https://github.com/NoviZXC/ItsycalPlus/releases/latest) (macOS 27, Apple silicon)
 
@@ -23,12 +25,29 @@ ItsycalPlus is based on [Itsycal](https://www.mowglii.com/itsycal/) by Sanjay Ma
 - Join video meetings with one click.
 - A timer, week numbers, highlighted days, colored dots and three sizes.
 - Light and dark appearance, in English, Czech, French, German, Italian, Korean, Simplified Chinese and Spanish.
-
 - Private: your events stay on your Mac. ItsycalPlus doesn't connect to the internet.
 
 | New event | Settings |
 |---|---|
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/new-event-dark.png"><img src="assets/new-event.png" alt="The form for a new event" width="420"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/settings-dark.png"><img src="assets/settings.png" alt="The Menu Bar settings" width="420"></picture> |
+
+## What I changed from Itsycal
+
+| | Itsycal | ItsycalPlus |
+|---|---|---|
+| **Panel** | Its own window style, with light and dark themes | A glass panel like Control Center's |
+| **Settings** | Four tabs in a small window | A window laid out like System Settings |
+| **Menu bar icon** | A filled or outlined date, a calendar grid or Itsycal's face | The date inside a calendar symbol that matches the icons around it |
+| **Interface code** | Objective-C and AppKit | Swift: SwiftUI, with AppKit for the menu bar and the panel's window |
+| **Updates** | Can check for updates by itself | Never connects to the internet; you download new versions |
+
+I also reworded the Spanish translation, and added made-up events for trying the app without access to your calendars.
+
+In all, about 3,800 lines of Swift replaced about 10,000 lines of Objective-C.
+
+**What comes from Itsycal:** reading and saving events and reminders, finding meeting links, the timer and the app icon, as well as most of the features and keyboard shortcuts. The event engine is almost untouched, so improvements to Itsycal can still be brought here.
+
+ItsycalPlus is a separate app, with its own name and settings. You can keep both installed. If you want the original, [get Itsycal](https://www.mowglii.com/itsycal/): it's free and its author still updates it.
 
 ## Installing
 
@@ -68,6 +87,12 @@ Other apps can open a date with `itsycalplus://date/2026-12-31` or `itsycalplus:
 ## Building
 
 See [BUILD.md](BUILD.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Debug builds can show made-up events, without access to your calendars, when run with `-SampleData YES`.
+
+The interface is in [`Itsycal/Interface`](Itsycal/Interface), and the event engine is in [`EventCenter.m`](Itsycal/EventCenter.m).
+
+## More from me
+
+[Pulse](https://github.com/NoviZXC/pulse) shows your Mac's battery, power use, temperature and app activity in the menu bar. My other apps are at [hansquiroz.com/apps](https://hansquiroz.com/apps/).
 
 ## License
 
