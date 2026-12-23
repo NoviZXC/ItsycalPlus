@@ -75,7 +75,8 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         } else {
             let text = iconText()
             accessibilityTitle += ", \(text)"
-            button.image = MenuBarIcon.image(day: model.today.day, text: text, isPlainDay: !showsMonth && !showsWeekday,
+            button.image = MenuBarIcon.image(day: model.today.day, text: text,
+                                             textWithoutDay: showsMonth || showsWeekday ? iconText(includesDay: false) : nil,
                                              style: preferences.iconStyle, meeting: showsMeeting)
             button.imagePosition = clockFormat == nil ? .imageOnly : .imageLeft
         }
@@ -97,7 +98,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     private var showsMonth: Bool { preferences.bool(kShowMonthInIcon) }
     private var showsWeekday: Bool { preferences.bool(kShowDayOfWeekInIcon) }
 
-    private func iconText() -> String {
+    private func iconText(includesDay: Bool = true) -> String {
         guard showsMonth || showsWeekday else { return "\(model.today.day)" }
         // Since macOS 15, DateFormatter omits EEE if the current locale's
         // calendar is ISO 8601. Use a locale with the user's language and
@@ -106,7 +107,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         let language = current.language.languageCode?.identifier ?? "en"
         let region = current.region.map { "_\($0.identifier)" } ?? ""
         let locale = Locale(identifier: "\(language)\(region)@calendar=gregorian")
-        let template = "d" + (showsMonth ? "MMM" : "") + (showsWeekday ? "EEE" : "")
+        let template = (includesDay ? "d" : "") + (showsMonth ? "MMM" : "") + (showsWeekday ? "EEE" : "")
         let formatter = DateFormatter()
         formatter.locale = locale
         formatter.formattingContext = .standalone
@@ -195,13 +196,13 @@ final class StatusItemController: NSObject, NSMenuDelegate {
 
 /// Draws the menu bar icon as a template image.
 enum MenuBarIcon {
-    static func image(day: Int, text: String, isPlainDay: Bool, style: IconStyle, meeting: Bool) -> NSImage? {
+    static func image(day: Int, text: String, textWithoutDay: String?, style: IconStyle, meeting: Bool) -> NSImage? {
         var parts: [NSImage] = []
         if meeting, let camera = symbol("video.fill", size: 11) { parts.append(camera) }
         if style == .calendar {
             if let calendar = symbol("\(day).calendar", size: 14) { parts.append(calendar) }
             // The day is already in the calendar, so it's not repeated.
-            if !isPlainDay { parts.append(label(textWithoutDay(text, day: day))) }
+            if let textWithoutDay { parts.append(label(textWithoutDay.replacingOccurrences(of: ",", with: ""))) }
         } else {
             parts.append(badge(text, outlined: style == .outlined))
         }
@@ -211,14 +212,6 @@ enum MenuBarIcon {
     private static func symbol(_ name: String, size: CGFloat) -> NSImage? {
         NSImage(systemSymbolName: name, accessibilityDescription: nil)?
             .withSymbolConfiguration(.init(pointSize: size, weight: .regular))
-    }
-
-    /// "mié, 23 dic" → "mié dic"
-    static func textWithoutDay(_ text: String, day: Int) -> String {
-        text.replacingOccurrences(of: "\(day)", with: "")
-            .components(separatedBy: CharacterSet.whitespaces.union(CharacterSet(charactersIn: ",")))
-            .filter { !$0.isEmpty && $0 != "." && $0 != "de" }
-            .joined(separator: " ")
     }
 
     private static func label(_ text: String) -> NSImage {

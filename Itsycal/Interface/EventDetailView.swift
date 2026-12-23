@@ -90,6 +90,7 @@ struct EventDetail {
 
 struct EventDetailView: View {
     let detail: EventDetail
+    let metrics: Metrics
     let onJoin: () -> Void
     let onDelete: () -> Void
     @State private var bodyHeight: CGFloat = 0
@@ -113,7 +114,8 @@ struct EventDetailView: View {
                 .frame(height: min(bodyHeight, 420))
             }
         }
-        .frame(width: 300)
+        .font(metrics.font())
+        .frame(width: 300 * metrics.fontSize / 13)
         .textSelection(.enabled)
     }
 
@@ -121,13 +123,13 @@ struct EventDetailView: View {
         HStack(alignment: .top, spacing: 10) {
             Capsule().fill(detail.calendarColor).frame(width: 4)
             VStack(alignment: .leading, spacing: 3) {
-                Text(detail.title).font(.headline).lineLimit(5)
+                Text(detail.title).font(metrics.font(.semibold)).lineLimit(5)
                 Text(detail.dates).foregroundStyle(.secondary)
                 if let recurrence = detail.recurrence {
-                    Label(recurrence, systemImage: "repeat").foregroundStyle(.secondary).font(.callout)
+                    Label(recurrence, systemImage: "repeat").foregroundStyle(.secondary).font(metrics.smallFont())
                 }
                 if let calendar = detail.calendarName {
-                    Text(calendar).foregroundStyle(detail.calendarColor).font(.callout)
+                    Text(calendar).foregroundStyle(detail.calendarColor).font(metrics.smallFont())
                 }
             }
             Spacer(minLength: 0)

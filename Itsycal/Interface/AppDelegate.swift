@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settings: SettingsWindowController!
     private var timer: Timer?
     private var lastMinute: TimeInterval = 0
+    private var launchURLs: [URL] = []
     private var observedDefaults: [DefaultsObserver] = []
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -49,7 +50,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.onMove = { [weak self] in self?.panel.statusItemMoved() }
         statusItem.onSettings = { [weak self] in self?.showSettings(nil) }
         panel.onSettings = { [weak self] in self?.showSettings($0) }
-        model.onEventsChanged = { [weak self] in self?.statusItem.update() }
+        model.onEventsChanged = { [weak self] in
+            self?.statusItem.update()
+            self?.panel.closeDetail()
+        }
+        model.onAgendaChanged = { [weak self] in self?.panel.closeDetail() }
 
         MASShortcutBinder.shared().bindingOptions = [NSBindingOption.valueTransformerName: MASDictionaryTransformerName]
         MASShortcutBinder.shared().bindShortcut(withDefaultsKey: kKeyboardShortcut) { [weak self] in
@@ -59,6 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         observeNotifications()
         observeDefaults()
         tick()
+        if !launchURLs.isEmpty { application(NSApp, open: launchURLs) }
         #if DEBUG
         if SampleData.isEnabled { SampleData.showScreen(model: model, showPanel: panel.showBehind) }
         #endif
@@ -83,6 +89,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// itsycalplus://date/now or itsycalplus://date/yyyy-MM-dd
     func application(_ application: NSApplication, open urls: [URL]) {
+        // A URL that launches the app arrives before it finishes launching.
+        guard model != nil else { return launchURLs = urls }
         guard let url = urls.first, url.host() == "date", url.pathComponents.count == 2 else { return }
         let text = url.pathComponents[1]
         let date = text == "now" ? model.todayDate() : Self.date(from: text)

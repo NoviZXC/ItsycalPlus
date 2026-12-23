@@ -34,6 +34,9 @@ struct AgendaView: View {
                                     .foregroundStyle(.tertiary)
                                     .padding(.horizontal, metrics.padding + 6)
                                     .padding(.bottom, 4)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .contentShape(.rect)
+                                    .onTapGesture(count: 2) { controller.openCalendar(at: day.date) }
                             }
                             rows(day.events)
                         }
@@ -71,6 +74,7 @@ struct AgendaView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .tracksKeyboardFocus()
         .accessibilityLabel(String(format: L("%@, %@"), L("Overdue"), overdue.count.formatted()))
         .accessibilityValue(isExpanded ? "1" : "0")
         if isExpanded { rows(overdue) }
@@ -78,7 +82,7 @@ struct AgendaView: View {
 
     private func rows(_ events: [EventInfo]) -> some View {
         ForEach(events.indices, id: \.self) { i in
-            AgendaRow(info: events[i], revision: model.eventsRevision, model: model, controller: controller, metrics: metrics)
+            AgendaRow(info: events[i], revision: model.eventsRevision + model.localeRevision, model: model, controller: controller, metrics: metrics)
         }
     }
 }
@@ -172,7 +176,7 @@ private struct AgendaRow: View {
         .onHover { hovering in
             isHovered = hovering
             model.highlight(hovering ? info : nil)
-            if hovering, preferences.bool(kShowEventPopoverOnHover) { controller.showDetail(info, at: frame) }
+            if hovering, preferences.bool(kShowEventPopoverOnHover) { controller.showDetail(info, at: frame, isHover: true) }
         }
         .onTapGesture {
             if NSApp.currentEvent?.clickCount == 2 {
@@ -201,6 +205,7 @@ private struct AgendaRow: View {
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .tracksKeyboardFocus()
             .disabled(!canComplete)
             .accessibilityLabel(L("Completed"))
             .accessibilityValue(isCompleted ? "1" : "0")
@@ -232,6 +237,7 @@ private struct AgendaRow: View {
                 .background(canJoin ? AnyShapeStyle(.green) : AnyShapeStyle(.primary.opacity(0.06)), in: .capsule)
         }
         .buttonStyle(.plain)
+        .tracksKeyboardFocus()
         .disabled(!canJoin)
         .help(canJoin ? "\(L("Join"))  ⌘J" : "")
         .accessibilityLabel(L("Join"))

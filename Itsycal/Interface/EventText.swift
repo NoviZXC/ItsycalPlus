@@ -15,6 +15,21 @@ enum EventText {
         (info.item?.title ?? "").components(separatedBy: .whitespacesAndNewlines).joined(separator: " ")
     }
 
+    /// Slow to make, so it's reused.
+    private static var intervalFormatter = makeIntervalFormatter()
+
+    private static func makeIntervalFormatter() -> DateIntervalFormatter {
+        let formatter = DateIntervalFormatter()
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        formatter.locale = DateIntervalFormatterLocale()
+        return formatter
+    }
+
+    static func localeChanged() {
+        intervalFormatter = makeIntervalFormatter()
+    }
+
     /// When an event is on the day it's listed under, or when a reminder is
     /// due. Empty for all-day events, except in the Overdue section, which
     /// isn't under a day, so it shows the date.
@@ -29,11 +44,7 @@ enum EventText {
         } else if info.isEndDate {
             text = "\(L("ends")) \(time(info.event?.endDate))"
         } else if let start = info.event?.startDate, let end = info.event?.endDate {
-            let formatter = DateIntervalFormatter()
-            formatter.dateStyle = .none
-            formatter.timeStyle = .short
-            formatter.locale = DateIntervalFormatterLocale()
-            text = formatter.string(from: start, to: end)
+            text = intervalFormatter.string(from: start, to: end)
         } else {
             text = ""
         }

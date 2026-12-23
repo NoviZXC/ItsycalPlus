@@ -67,12 +67,10 @@ struct MonthView: View {
                                 isHovered: date == hovered,
                                 isInMonth: date.month == model.month.month && date.year == model.month.year,
                                 dots: model.dotColors(on: date),
-                                metrics: metrics)
-                            .help(tooltip(for: date))
-                            .accessibilityElement()
-                            .accessibilityLabel(accessibilityLabel(for: date))
-                            .accessibilityAddTraits(date == model.selected ? [.isButton, .isSelected] : .isButton)
-                            .accessibilityAction { model.select(date) }
+                                metrics: metrics,
+                                revision: model.eventsRevision + model.localeRevision,
+                                model: model)
+                            .equatable()
                     }
                 }
             }
@@ -136,28 +134,11 @@ struct MonthView: View {
         }
         return ranges
     }
-
-    private func tooltip(for date: MoDate) -> String {
-        let events = model.events(on: date)
-        let limit = 12
-        var lines = events.prefix(events.count > limit ? limit - 1 : limit).map { info in
-            let time = EventText.time(info, calendar: model.calendar)
-            return "• " + (time.isEmpty ? "" : "\(time)  ") + EventText.title(info)
-        }
-        if events.count > limit {
-            lines.append(String(format: L("%@ more events"), (events.count - limit + 1).formatted()))
-        }
-        return lines.joined(separator: "\n")
-    }
-
-    private func accessibilityLabel(for date: MoDate) -> String {
-        let day = model.nsDate(date).formatted(.dateTime.weekday(.wide).day().month(.wide).year())
-        let events = model.events(on: date)
-        return events.isEmpty ? day : "\(day). \(events.map(EventText.title).joined(separator: ", "))"
-    }
 }
 
-private struct DayCell: View {
+/// Equatable, so moving the pointer or the selection only updates the days
+/// that change: listing a day's events for its tooltip is slow.
+private struct DayCell: View, Equatable {
     let date: MoDate
     let isToday: Bool
     let isSelected: Bool
@@ -165,6 +146,13 @@ private struct DayCell: View {
     let isInMonth: Bool
     let dots: [NSColor]?
     let metrics: Metrics
+    let revision: Int
+    let model: CalendarModel
+
+    nonisolated static func == (a: Self, b: Self) -> Bool {
+        a.date == b.date && a.isToday == b.isToday && a.isSelected == b.isSelected && a.isHovered == b.isHovered
+            && a.isInMonth == b.isInMonth && a.dots == b.dots && a.metrics == b.metrics && a.revision == b.revision
+    }
 
     var body: some View {
         VStack(spacing: 1) {
@@ -196,6 +184,30 @@ private struct DayCell: View {
             .opacity(isInMonth ? 1 : 0.5)
         }
         .frame(width: metrics.cellWidth, height: metrics.cellHeight)
+        .help(tooltip(for: date))
+        .accessibilityElement()
+        .accessibilityLabel(accessibilityLabel(for: date))
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction { model.select(date) }
+    }
+
+    private func tooltip(for date: MoDate) -> String {
+        let events = model.events(on: date)
+        let limit = 12
+        var lines = events.prefix(events.count > limit ? limit - 1 : limit).map { info in
+            let time = EventText.time(info, calendar: model.calendar)
+            return "• " + (time.isEmpty ? "" : "\(time)  ") + EventText.title(info)
+        }
+        if events.count > limit {
+            lines.append(String(format: L("%@ more events"), (events.count - limit + 1).formatted()))
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    private func accessibilityLabel(for date: MoDate) -> String {
+        let day = model.nsDate(date).formatted(.dateTime.weekday(.wide).day().month(.wide).year())
+        let events = model.events(on: date)
+        return events.isEmpty ? day : "\(day). \(events.map(EventText.title).joined(separator: ", "))"
     }
 }
 

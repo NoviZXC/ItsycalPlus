@@ -231,6 +231,13 @@ final class NewEvent {
 
     // MARK: Save
 
+    /// The end of the day the user chose, or an event later in the day than
+    /// `repeatEnd` wouldn't repeat on it. All-day events have no time.
+    private var lastRepeat: Date {
+        guard !isAllDay else { return repeatEnd }
+        return calendar.dateInterval(of: .day, for: repeatEnd).map { $0.end - 1 } ?? repeatEnd
+    }
+
     func save(undoManager: UndoManager?) throws {
         guard let event = eventCenter.newEvent() else { return }
         event.title = trimmedTitle
@@ -245,7 +252,7 @@ final class NewEvent {
         // The time zone must be nil for all-day events. Setting it would
         // make the dates wrong and the event not all-day.
         event.timeZone = isAllDay ? nil : .current
-        if let rule = frequency.rule(end: repeatsForever ? nil : repeatEnd) {
+        if let rule = frequency.rule(end: repeatsForever ? nil : lastRepeat) {
             event.recurrenceRules = [rule]
         }
         // Setting the calendar added its default alert. Use only the
@@ -316,7 +323,19 @@ struct NewEventView: View {
                     }
                 }
                 Section {
-                    TextField("", text: $event.notes, prompt: Text(L("Add Notes")), axis: .vertical).lineLimit(1...8)
+                    // Not a text field, where Return would save the event.
+                    TextEditor(text: $event.notes)
+                        .scrollContentBackground(.hidden)
+                        .font(.body)
+                        .frame(minHeight: 18, maxHeight: 120)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, -5)
+                        .overlay(alignment: .topLeading) {
+                            if event.notes.isEmpty {
+                                Text(L("Add Notes")).foregroundStyle(.tertiary).allowsHitTesting(false).accessibilityHidden(true)
+                            }
+                        }
+                        .accessibilityLabel(L("Add Notes"))
                     TextField("", text: $event.url, prompt: Text(L("Add URL")))
                 }
                 .labelsHidden()

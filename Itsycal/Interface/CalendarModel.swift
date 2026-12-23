@@ -197,6 +197,7 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
 
     func localeChanged() {
         localeRevision += 1
+        EventText.localeChanged()
     }
 
     /// Show the selected day's distance from today and day of the year
@@ -312,9 +313,8 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
     /// Meetings can be joined from 15 minutes before they start until
     /// they end (or, if the user prefers, any time after).
     func canJoin(_ info: EventInfo) -> Bool {
-        guard info.meetingURL != nil, let event = info.event, !event.isAllDay,
-              MeetingJoinableThreshold(event, calendar) < now else { return false }
-        return now < event.endDate || preferences.bool(kEnableMeetingButtonIndefinitely)
+        guard let (start, end) = joinableTimes(info), start < now else { return false }
+        return now < end || preferences.bool(kEnableMeetingButtonIndefinitely)
     }
 
     func join(_ info: EventInfo) {
@@ -334,9 +334,18 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
     var hasMeetingNow: Bool {
         let now = Date()
         return events(on: moDate(now)).contains { info in
-            guard info.meetingURL != nil, let event = info.event, !event.isAllDay else { return false }
-            return MeetingJoinableThreshold(event, calendar) < now && now < event.endDate
+            guard let (start, end) = joinableTimes(info) else { return false }
+            return start < now && now < end
         }
+    }
+
+    /// Nil if it has no meeting, or for an event that was just deleted,
+    /// which has no dates.
+    private func joinableTimes(_ info: EventInfo) -> (start: Date, end: Date)? {
+        guard info.meetingURL != nil, let event = info.event, !event.isAllDay,
+              event.startDate as Date? != nil, let end = event.endDate as Date?,
+              let start = MeetingJoinableThreshold(event, calendar) as Date? else { return nil }
+        return (start, end)
     }
 
     func tick() {
@@ -346,6 +355,7 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
     /// The agenda shows something else, so start from the top.
     func agendaChanged() {
         scrollToTopRequest += 1
+        onAgendaChanged()
     }
 
     func updateOverdue() {
@@ -358,6 +368,7 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
     // MARK: EventCenterDelegate
 
     @ObservationIgnored var onEventsChanged: () -> Void = {}
+    @ObservationIgnored var onAgendaChanged: () -> Void = {}
 
     func eventCenterEventsChanged() {
         #if DEBUG

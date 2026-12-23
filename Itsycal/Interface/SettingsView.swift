@@ -225,7 +225,7 @@ private struct MenuBarPane: View {
                         Label {
                             Text(title(style))
                         } icon: {
-                            if let image = MenuBarIcon.image(day: 23, text: "23", isPlainDay: true, style: style, meeting: false) {
+                            if let image = MenuBarIcon.image(day: 23, text: "23", textWithoutDay: nil, style: style, meeting: false) {
                                 Image(nsImage: image)
                             }
                         }
@@ -308,7 +308,7 @@ private struct CalendarPane: View {
         return Button {
             preferences.set(preferences.int(kHighlightedDOWs) ^ (1 << weekday), kHighlightedDOWs)
         } label: {
-            Text(L(Self.weekdays[weekday]).prefix(1).uppercased())
+            Text(DateFormatter().veryShortStandaloneWeekdaySymbols[weekday].uppercased())
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
                 .frame(width: 22, height: 22)

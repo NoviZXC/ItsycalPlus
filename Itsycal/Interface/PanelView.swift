@@ -59,6 +59,37 @@ private struct MonthHeader: View {
     }
 }
 
+/// Which button has the keyboard focus, when the user navigates with Tab.
+@MainActor
+enum KeyboardFocus {
+    fileprivate static var button: UUID?
+    static var isOnButton: Bool { button != nil }
+}
+
+private struct TrackKeyboardFocus: ViewModifier {
+    @State private var id = UUID()
+    @FocusState private var isFocused: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .focused($isFocused)
+            .onChange(of: isFocused) { update(isFocused) }
+            .onDisappear { update(false) }
+    }
+
+    private func update(_ focused: Bool) {
+        if focused {
+            KeyboardFocus.button = id
+        } else if KeyboardFocus.button == id {
+            KeyboardFocus.button = nil
+        }
+    }
+}
+
+extension View {
+    func tracksKeyboardFocus() -> some View { modifier(TrackKeyboardFocus()) }
+}
+
 /// A borderless button with a symbol that gets a round background on hover.
 struct GlyphButton: View {
     let symbol: String
@@ -85,6 +116,7 @@ struct GlyphButton: View {
             GlyphLabel(symbol: symbol, metrics: metrics, scale: scale, isOn: isOn, isHovered: isHovered)
         }
         .buttonStyle(.plain)
+        .tracksKeyboardFocus()
         .onHover { isHovered = $0 }
         .help(shortcut.isEmpty ? title : "\(title)  \(shortcut)")
         .accessibilityLabel(title)
@@ -155,6 +187,7 @@ private struct Toolbar: View {
             .buttonStyle(.plain)
             .menuIndicator(.hidden)
             .fixedSize()
+            .tracksKeyboardFocus()
             .onHover { isMenuHovered = $0 }
             .help(L("Options"))
             .accessibilityLabel(L("Options"))

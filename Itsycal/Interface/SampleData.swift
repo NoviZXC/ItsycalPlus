@@ -54,7 +54,7 @@ enum SampleData {
             content = NSHostingController(rootView: NewEventView(event: event, onSave: {}, onCancel: {}))
         } else if name == "detail" {
             let info = model.events(on: model.today).first { $0.meetingURL != nil }!
-            content = NSHostingController(rootView: EventDetailView(detail: EventDetail(info), onJoin: {}, onDelete: {}))
+            content = NSHostingController(rootView: EventDetailView(detail: EventDetail(info), metrics: Preferences.shared.metrics, onJoin: {}, onDelete: {}))
         } else if name == "date" {
             content = NSHostingController(rootView: GoToDateView(date: Date()) { _ in })
         } else if let pane = SettingsPane(rawValue: name) {

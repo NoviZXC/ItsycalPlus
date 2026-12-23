@@ -149,7 +149,9 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
     /// window, unless it's pinned.
     private func hideIfInactive() {
         DispatchQueue.main.async { [self] in
-            guard panel.isVisible, !preferences.bool(kPinItsycal) else { return }
+            // Don't lose a new event that isn't saved, for example when the
+            // user goes to another app to copy something for it.
+            guard panel.isVisible, !preferences.bool(kPinItsycal), newEventPopover == nil else { return }
             var window = NSApp.keyWindow
             while let current = window {
                 if current === panel { return }
@@ -263,7 +265,10 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
             case kVK_DownArrow: model.showMonth(offset: model.repeated(12))
             default:
                 switch character {
-                case " ": model.showToday()
+                case " ":
+                    // Let it press the button that has the keyboard focus.
+                    if KeyboardFocus.isOnButton { return false }
+                    model.showToday()
                 case "w": preferences.toggle(kShowWeeks)
                 case ".": preferences.toggle(kShowLocation)
                 case "p": preferences.toggle(kPinItsycal)
@@ -303,7 +308,8 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
     /// A horizontal swipe over the month changes the month.
     private func handleScroll(_ event: NSEvent) -> Bool {
         let dx = event.scrollingDeltaX, dy = event.scrollingDeltaY
-        guard event.phase == .began, abs(dx) > abs(dy) else { return false }
+        let isOverMonth = panel.frame.height - event.locationInWindow.y < preferences.metrics.monthHeight(rows: preferences.rows)
+        guard event.phase == .began, isOverMonth, abs(dx) > abs(dy) else { return false }
         event.trackSwipeEvent(options: .lockDirection, dampenAmountThresholdMin: -1, max: 1) { [weak self] _, phase, _, _ in
             guard phase == .ended else { return }
             MainActor.assumeIsolated { self?.model.showMonth(offset: dx < 0 ? 1 : -1) }
@@ -350,12 +356,18 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
         hideIfInactive()
     }
 
-    func showDetail(_ info: EventInfo, at frame: CGRect) {
+    /// Its event may have changed.
+    func closeDetail() {
+        detailPopover?.close()
+    }
+
+    func showDetail(_ info: EventInfo, at frame: CGRect, isHover: Bool = false) {
         // Clicking the event again closes its popover.
         let isSame = detailInfo === info
+        if isSame && isHover { return }
         detailPopover?.close()
         if isSame { return }
-        let view = EventDetailView(detail: EventDetail(info), onJoin: { [weak self] in
+        let view = EventDetailView(detail: EventDetail(info), metrics: preferences.metrics, onJoin: { [weak self] in
             self?.model.join(info)
         }, onDelete: { [weak self] in
             self?.detailPopover?.close()
@@ -448,10 +460,11 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
         // The event may have changed or been deleted elsewhere. Refresh
         // it; false means it no longer exists.
         guard let event = info.event, event.calendar?.allowsContentModifications == true, event.refresh() else { return }
+        let isRecurring = event.hasRecurrenceRules // it can change while the alert shows
         NSApp.activate()
         let description = "\(event.title ?? "")\n\(DateRangeString(event.startDate, event.endDate, event.isAllDay) ?? "")"
         let alert = NSAlert()
-        if event.hasRecurrenceRules {
+        if isRecurring {
             alert.messageText = L("You're deleting an event.")
             alert.informativeText = description + "\n\n" + L("Do you want to delete this and all future occurrences of this event, or only the selected occurrence?")
             alert.addButton(withTitle: L("Delete Only This Event"))
@@ -464,10 +477,11 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
         let cancel = alert.addButton(withTitle: L("Cancel"))
         cancel.keyEquivalent = "\u{1b}"
         let response = alert.runModal()
+        defer { hideIfInactive() }
         let span: EKSpan
         switch response {
         case .alertFirstButtonReturn: span = .thisEvent
-        case .alertSecondButtonReturn where event.hasRecurrenceRules: span = .futureEvents
+        case .alertSecondButtonReturn where isRecurring: span = .futureEvents
         default: return
         }
         do {
