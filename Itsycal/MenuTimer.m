@@ -85,6 +85,11 @@ static const NSTimeInterval kLateAlarmGrace = 10;
 #pragma mark Timer
 
 // Time left until _deadline; negative once it has passed.
+- (BOOL)isActive
+{
+    return _endTimer != nil || _sound.isPlaying;
+}
+
 - (NSTimeInterval)timeRemaining
 {
     return _deadline - MonotonicClockTime();

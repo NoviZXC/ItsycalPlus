@@ -187,3 +187,9 @@ ItsycalPlus je užitečnější, pokud může zobrazovat události z vašich ka
 "Show only the month until I click a day" = "Zobrazit jen měsíc, dokud nekliknu na den";
 "Hide the calendars I hide in Calendar" = "Skrýt kalendáře, které skrývám v Kalendáři";
 "Hidden in Calendar" = "Skryto v Kalendáři";
+"Check for updates every day" = "Každý den hledat aktualizace";
+"Install updates without asking" = "Instalovat aktualizace bez ptaní";
+"Updates" = "Aktualizace";
+"Check Now" = "Zkontrolovat";
+"Update to %@" = "Aktualizovat na %@";
+"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "Aktualizace pocházejí z GitHubu. K ničemu jinému se ItsycalPlus nepřipojuje.";

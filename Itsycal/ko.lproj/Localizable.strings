@@ -187,3 +187,9 @@ ItsycalPlus은 캘린더 이벤트를 보여줄 수 있을 때 더 유용해요.
 "Show only the month until I click a day" = "날짜를 클릭할 때까지 월만 표시";
 "Hide the calendars I hide in Calendar" = "캘린더 앱에서 가린 캘린더 가리기";
 "Hidden in Calendar" = "캘린더 앱에서 가려짐";
+"Check for updates every day" = "매일 업데이트 확인";
+"Install updates without asking" = "묻지 않고 업데이트 설치";
+"Updates" = "업데이트";
+"Check Now" = "지금 확인";
+"Update to %@" = "%@(으)로 업데이트";
+"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "업데이트는 GitHub에서 가져옵니다. ItsycalPlus는 그 외에는 연결하지 않습니다.";

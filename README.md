@@ -26,7 +26,8 @@ I'm [Hans Quiroz](https://hansquiroz.com), and I made ItsycalPlus because I want
 - Join video meetings with one click.
 - A timer, week numbers, highlighted days, colored dots and three sizes.
 - Light and dark appearance, in English, Czech, French, German, Italian, Korean, Simplified Chinese and Spanish.
-- Private: your events stay on your Mac. ItsycalPlus doesn't connect to the internet.
+- Updates itself from GitHub, if you want it to.
+- Private: your events stay on your Mac. ItsycalPlus only connects to GitHub, to look for new versions, and only if you allow it.
 
 | New event | Settings |
 |---|---|
@@ -41,7 +42,6 @@ I'm [Hans Quiroz](https://hansquiroz.com), and I made ItsycalPlus because I want
 | **Your calendars** | Choose them in its settings | Also leaves out the ones you hide in Calendar |
 | **Menu bar icon** | A filled or outlined date, a calendar grid or Itsycal's face | The date inside a calendar symbol that matches the icons around it |
 | **Interface code** | Objective-C and AppKit | Swift: SwiftUI, with AppKit for the menu bar and the panel's window |
-| **Updates** | Can check for updates by itself | Never connects to the internet; you download new versions |
 
 I also reworded the Spanish translation, and added made-up events for trying the app without access to your calendars.
 
@@ -58,7 +58,9 @@ ItsycalPlus is a separate app, with its own name and settings. You can keep both
 3. The app isn't notarized by Apple, so macOS blocks it the first time. If you trust it, choose **Open Anyway** in **System Settings → Privacy & Security**.
 4. Allow access to your calendars when it asks. For reminders, choose **Show Reminders…** in **Settings → Events**.
 
-ItsycalPlus doesn't update itself. New versions are in [Releases](https://github.com/NoviZXC/ItsycalPlus/releases), and macOS may ask for access to your calendars again after an update.
+The first time you open it, ItsycalPlus asks whether to look for new versions once a day. When there's one, it shows what's new and you choose whether to install it. You can change this, install updates without being asked, or look for one right away in **Settings → General**. Updates are signed, and the app rejects any that aren't. macOS may ask for access to your calendars again after an update.
+
+Versions 1.0 and 1.1 can't update themselves, so download the latest one by hand.
 
 ## Keyboard shortcuts
 
@@ -99,4 +101,4 @@ The interface is in [`Itsycal/Interface`](Itsycal/Interface), and the event engi
 
 ## License
 
-[MIT](LICENSE.txt). Itsycal and the app icon are by Sanjay Madan. The app includes [MASShortcut](https://github.com/cocoabits/MASShortcut); see [Licenses.txt](Itsycal/Licenses.txt).
+[MIT](LICENSE.txt). Itsycal and the app icon are by Sanjay Madan. The app includes [MASShortcut](https://github.com/cocoabits/MASShortcut) and [Sparkle](https://sparkle-project.org); see [Licenses.txt](Itsycal/Licenses.txt).

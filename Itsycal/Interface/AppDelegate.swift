@@ -67,7 +67,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !launchURLs.isEmpty { application(NSApp, open: launchURLs) }
         #if DEBUG
         if SampleData.isEnabled { SampleData.showScreen(model: model, showPanel: panel.showBehind) }
+        if SampleData.showsScreen { return }
         #endif
+        Updater.shared.isIdle = { [weak self] in
+            guard let self else { return false }
+            return !panel.panel.isVisible && !settings.isVisible && !statusItem.isBusy
+        }
+        Updater.shared.start()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -139,6 +145,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             lastMinute = time
             // Dim past events and enable meeting buttons.
             if panel.panel.isVisible { model.tick() }
+            Updater.shared.installIfIdle()
         }
         // Go back to today 10 minutes after the panel was hidden.
         if let hidden = panel.hiddenSince, time - hidden > 599.5 {

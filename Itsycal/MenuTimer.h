@@ -24,6 +24,9 @@ NS_ASSUME_NONNULL_BEGIN
 // down while the menu is open.
 - (NSArray<NSMenuItem *> *)menuItems;
 
+// Whether the timer is running or its alarm is ringing.
+@property (nonatomic, readonly) BOOL isActive;
+
 // Call when the menu holding the items from -menuItems closes.
 - (void)menuDidClose;
 

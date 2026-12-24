@@ -10,6 +10,7 @@ struct PanelView: View {
     let model: CalendarModel
     let controller: PanelController
     @State private var preferences = Preferences.shared
+    @State private var updater = Updater.shared
 
     var body: some View {
         let metrics = preferences.metrics
@@ -21,6 +22,11 @@ struct PanelView: View {
             MonthView(model: model, controller: controller, metrics: metrics)
                 .padding(.horizontal, metrics.padding)
             RowsHandle(model: model, metrics: metrics)
+            if let version = updater.newVersion {
+                UpdateButton(version: version, metrics: metrics) { updater.check() }
+                    .padding(.horizontal, metrics.padding)
+                    .padding(.bottom, 6)
+            }
             if model.isCompact {
                 Color.clear.frame(height: 4)
             } else {
@@ -34,6 +40,27 @@ struct PanelView: View {
         .fixedSize()
         .glassEffect(.regular, in: .rect(cornerRadius: 24, style: .continuous))
         .clipShape(.rect(cornerRadius: 24, style: .continuous))
+    }
+}
+
+/// Says that there's a new version. Clicking it shows what's new.
+private struct UpdateButton: View {
+    let version: String
+    let metrics: Metrics
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(String(format: L("Update to %@"), version), systemImage: "arrow.down.circle.fill")
+                .font(.system(size: metrics.fontSize, weight: .medium))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 5)
+                .background(Color.accentColor, in: .capsule)
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .tracksKeyboardFocus()
     }
 }
 

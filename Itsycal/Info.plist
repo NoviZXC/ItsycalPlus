@@ -53,5 +53,11 @@
 	<string>© 2012 − 2026 mowglii.com</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/NoviZXC/ItsycalPlus/releases/latest/download/appcast.xml</string>
+	<key>SUPromptUserOnFirstLaunch</key>
+	<true/>
+	<key>SUPublicEDKey</key>
+	<string>0IU3WcnIx1SwoFAz29vZTcX1SVjojDYNTpD+O4U/1EQ=</string>
 </dict>
 </plist>
