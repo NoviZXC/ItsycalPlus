@@ -187,3 +187,9 @@ ItsycalPlus ist nützlicher, wenn es Ereignisse aus Ihren Kalendern anzeigen kan
 "Show only the month until I click a day" = "Nur den Monat anzeigen, bis ich auf einen Tag klicke";
 "Hide the calendars I hide in Calendar" = "Kalender ausblenden, die ich in „Kalender“ ausblende";
 "Hidden in Calendar" = "In „Kalender“ ausgeblendet";
+"Check for updates every day" = "Täglich nach Updates suchen";
+"Install updates without asking" = "Updates ohne Nachfrage installieren";
+"Updates" = "Updates";
+"Check Now" = "Jetzt suchen";
+"Update to %@" = "Auf %@ aktualisieren";
+"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "Updates kommen von GitHub. ItsycalPlus stellt sonst keine Verbindungen her.";

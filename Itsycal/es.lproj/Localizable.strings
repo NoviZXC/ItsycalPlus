@@ -187,3 +187,9 @@ ItsycalPlus es más útil cuando puede mostrar los eventos de sus calendarios. P
 "Show only the month until I click a day" = "Mostrar solo el mes hasta que haga clic en un día";
 "Hide the calendars I hide in Calendar" = "Ocultar los calendarios que oculto en Calendario";
 "Hidden in Calendar" = "Oculto en Calendario";
+"Check for updates every day" = "Buscar actualizaciones cada día";
+"Install updates without asking" = "Instalar las actualizaciones sin preguntar";
+"Updates" = "Actualizaciones";
+"Check Now" = "Buscar ahora";
+"Update to %@" = "Actualizar a la %@";
+"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "Las actualizaciones vienen de GitHub. ItsycalPlus no se conecta a nada más.";

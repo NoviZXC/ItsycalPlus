@@ -187,3 +187,9 @@ ItsycalPlus is more useful when it can display events from your calendars. You c
 "Show only the month until I click a day" = "点按日期前仅显示月份";
 "Hide the calendars I hide in Calendar" = "隐藏我在“日历”中隐藏的日历";
 "Hidden in Calendar" = "已在“日历”中隐藏";
+"Check for updates every day" = "每天检查更新";
+"Install updates without asking" = "不询问直接安装更新";
+"Updates" = "更新";
+"Check Now" = "立即检查";
+"Update to %@" = "更新到 %@";
+"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "更新来自 GitHub。ItsycalPlus 不会连接到其他任何地方。";

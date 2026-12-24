@@ -14,6 +14,8 @@ import SwiftUI
 enum SampleData {
     static var isEnabled: Bool { UserDefaults.standard.bool(forKey: "SampleData") }
 
+    static var showsScreen: Bool { isEnabled && UserDefaults.standard.string(forKey: "SampleScreen") != nil }
+
     private static let store = EKEventStore()
 
     private static func calendar(_ title: String, _ color: NSColor, _ type: EKEntityType = .event) -> EKCalendar {

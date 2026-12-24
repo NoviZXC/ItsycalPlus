@@ -79,6 +79,8 @@ final class SettingsWindowController: NSObject {
         model = SettingsModel(eventCenter: eventCenter)
     }
 
+    var isVisible: Bool { window?.isVisible ?? false }
+
     func show(_ pane: SettingsPane?) {
         if let pane { model.pane = pane }
         model.reload()
@@ -151,6 +153,7 @@ private func label(_ key: String) -> String {
 
 private struct GeneralPane: View {
     @State private var preferences = Preferences.shared
+    @State private var updater = Updater.shared
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
@@ -182,6 +185,20 @@ private struct GeneralPane: View {
             }
             Section {
                 Toggle(L("Beep beep on the hour"), isOn: preferences.binding(bool: kBeepBeepOnTheHour))
+            }
+            Section {
+                Toggle(L("Check for updates every day"), isOn: Binding(get: { updater.checksAutomatically }, set: updater.setChecksAutomatically))
+                Toggle(L("Install updates without asking"), isOn: Binding(get: { updater.installsAutomatically }, set: updater.setInstallsAutomatically))
+                    .disabled(!updater.checksAutomatically)
+                LabeledContent(L("Updates")) {
+                    if let version = updater.newVersion {
+                        Button(String(format: L("Update to %@"), version)) { updater.check() }
+                    } else {
+                        Button(L("Check Now")) { updater.check() }.disabled(!updater.canCheck)
+                    }
+                }
+            } footer: {
+                Text(L("Updates come from GitHub. ItsycalPlus doesn't connect to anything else.")).font(.callout).foregroundStyle(.secondary)
             }
         }
         // It can also be changed in System Settings.

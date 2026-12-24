@@ -184,6 +184,9 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         return menu
     }
 
+    /// Whether its menu is open or the timer is in use.
+    var isBusy: Bool { item.menu != nil || menuTimer.isActive }
+
     @objc private func showSettings() { onSettings() }
     @objc private func showDateAndTime() { Links.openDateAndTimeSettings() }
 
