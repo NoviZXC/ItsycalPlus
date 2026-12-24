@@ -51,6 +51,8 @@ final class SettingsModel {
     @ObservationIgnored weak var window: NSWindow?
     /// Account names and CalendarInfos, from the event center.
     var sources: [Any] = []
+    /// Identifiers of the calendars that are hidden in Calendar.app.
+    var hiddenCalendars: Set<String> = []
     var remindersStatus = EKAuthorizationStatus.notDetermined
 
     init(eventCenter: EventCenter) {
@@ -62,6 +64,8 @@ final class SettingsModel {
         #if DEBUG
         if SampleData.isEnabled { sources = SampleData.sources }
         #endif
+        hiddenCalendars = eventCenter.calendarsHiddenInCalendarApp()
+        eventCenter.updateCalendarsHiddenInCalendarApp()
         remindersStatus = eventCenter.remindersAuthorizationStatus
     }
 }
@@ -280,6 +284,9 @@ private struct CalendarPane: View {
     var body: some View {
         Form {
             Section {
+                Toggle(L("Show only the month until I click a day"), isOn: preferences.binding(bool: kShowOnlyMonth))
+            }
+            Section {
                 Picker(label("First day of week:"), selection: preferences.binding(int: kWeekStartDOW)) {
                     ForEach(0..<7, id: \.self) { Text(L(Self.weekdays[$0])).tag($0) }
                 }
@@ -371,16 +378,25 @@ private struct EventsPane: View {
                     denied("Calendar access denied.\n\nItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars", pane: "Calendars")
                 }
             }
+            if hasCalendars {
+                Section {
+                    Toggle(L("Hide the calendars I hide in Calendar"), isOn: preferences.binding(bool: kFollowCalendarApp))
+                        .onChange(of: preferences.bool(kFollowCalendarApp)) { model.reload() }
+                }
+            }
             ForEach(accounts) { account in
                 Section(account.name) {
                     ForEach(account.calendars, id: \.calendar.calendarIdentifier) { info in
-                        Toggle(isOn: Binding(get: { info.selected }, set: { select(info, $0) })) {
+                        let isHidden = model.hiddenCalendars.contains(info.calendar.calendarIdentifier)
+                        Toggle(isOn: Binding(get: { info.selected && !isHidden }, set: { select(info, $0) })) {
                             Label {
                                 Text(info.calendar.title)
+                                if isHidden { Text(L("Hidden in Calendar")) }
                             } icon: {
                                 Circle().fill(Color(nsColor: info.calendar.color)).frame(width: 10, height: 10)
                             }
                         }
+                        .disabled(isHidden)
                     }
                 }
             }

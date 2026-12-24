@@ -61,6 +61,10 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
     /// Changes when the user's language, region or calendar does.
     private(set) var localeRevision = 0
     var highlight: DateRangeHighlight?
+    /// Did the user ask for the day's details since the panel opened? It
+    /// matters when the panel opens with only the month.
+    private(set) var showsDetails = false
+    @ObservationIgnored private var hideDetailsTask: Task<Void, Never>?
     /// The most height the agenda can have on the current screen.
     var maxAgendaHeight: CGFloat = 500
 
@@ -108,6 +112,34 @@ final class CalendarModel: NSObject, @preconcurrency EventCenterDelegate {
         clearDateInfo()
         agendaChanged()
         if monthChanged { eventCenter.fetchEvents() }
+    }
+
+    /// Show only the month, without the buttons and the agenda?
+    var isCompact: Bool { preferences.bool(kShowOnlyMonth) && !showsDetails }
+
+    func showDetails(_ shows: Bool) {
+        hideDetailsTask?.cancel()
+        guard shows != showsDetails else { return }
+        showsDetails = shows
+        if isCompact {
+            // The agenda is gone, so nothing in it is under the pointer.
+            highlight = nil
+            onAgendaChanged()
+        }
+    }
+
+    /// Clicking a day shows its details, and clicking it again hides them.
+    func click(_ date: MoDate) {
+        guard date == selected, showsDetails else {
+            select(date)
+            return showDetails(true)
+        }
+        // Wait a moment, in case it's the first click of a double-click.
+        hideDetailsTask?.cancel()
+        hideDetailsTask = Task {
+            try? await Task.sleep(for: .seconds(min(NSEvent.doubleClickInterval, 0.25)))
+            if !Task.isCancelled { showDetails(false) }
+        }
     }
 
     /// Show a date, going to its month.

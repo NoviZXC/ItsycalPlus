@@ -79,6 +79,7 @@ static EventMaker EventMakerForEvent(EKEvent *event); // see below
     NSArray<EventInfo *>  *_overdueCandidates;     // _queueWork
     NSSet<NSString *>     *_previousIncompleteIDs; // _queueWork
     NSArray<EventInfo *>  *_filteredOverdueCandidates; // _queueIsol
+    NSSet<NSString *>     *_hiddenCalendars;       // _queueWork; last used to filter
     NSUInteger            _lingerRefetchGeneration; // main thread
     NSArray              *_sourcesAndCalendars;    // _queueIsol2
     dispatch_queue_t      _queueWork;
@@ -230,6 +231,32 @@ static EventMaker EventMakerForEvent(EKEvent *event); // see below
     // Filter events based on new calendar selection.
     dispatch_async(_queueWork, ^{
         [self _filterEvents];
+    });
+}
+
+- (NSSet<NSString *> *)calendarsHiddenInCalendarApp {
+    if (![[NSUserDefaults standardUserDefaults] boolForKey:kFollowCalendarApp]) return [NSSet set];
+    // Calendar keeps them in its own preferences, by window. EventKit
+    // has no API for this. If the format ever changes, nothing is hidden.
+    CFStringRef app = CFSTR("com.apple.iCal");
+    CFPreferencesAppSynchronize(app);
+    id windows = CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("DisabledCalendars"), app));
+    id identifiers = [windows isKindOfClass:[NSDictionary class]] ? windows[@"MainWindow"] : nil;
+    NSMutableSet *hidden = [NSMutableSet new];
+    if ([identifiers isKindOfClass:[NSArray class]]) {
+        for (id identifier in identifiers) {
+            if ([identifier isKindOfClass:[NSString class]]) [hidden addObject:identifier];
+        }
+    }
+    return hidden;
+}
+
+- (void)updateCalendarsHiddenInCalendarApp {
+    dispatch_async(_queueWork, ^{
+        // Nil until the first events are fetched, which filters them.
+        if (self->_hiddenCalendars && ![self->_hiddenCalendars isEqualToSet:[self calendarsHiddenInCalendarApp]]) {
+            [self _filterEvents];
+        }
     });
 }
 
@@ -970,7 +997,9 @@ static EventMaker EventMakerForEvent(EKEvent *event); // see below
 - (void)_filterEvents {
     //os_log(OS_LOG_DEFAULT, " %s", __FUNCTION__);
     NSMutableDictionary *filteredEventsForDate = [NSMutableDictionary new];
-    NSArray *selectedCalendars = [[NSUserDefaults standardUserDefaults] arrayForKey:kSelectedCalendars];
+    _hiddenCalendars = [self calendarsHiddenInCalendarApp];
+    NSMutableSet *selectedCalendars = [NSMutableSet setWithArray:[[NSUserDefaults standardUserDefaults] arrayForKey:kSelectedCalendars] ?: @[]];
+    [selectedCalendars minusSet:_hiddenCalendars];
     // Overdue candidates, most recent day first, then in the same order
     // as a day's items.
     NSMutableArray *filteredOverdueCandidates = [NSMutableArray new];

@@ -21,10 +21,14 @@ struct PanelView: View {
             MonthView(model: model, controller: controller, metrics: metrics)
                 .padding(.horizontal, metrics.padding)
             RowsHandle(model: model, metrics: metrics)
-            Toolbar(model: model, controller: controller, metrics: metrics)
-                .padding(.horizontal, metrics.padding)
-                .padding(.bottom, 6)
-            AgendaView(model: model, controller: controller, metrics: metrics)
+            if model.isCompact {
+                Color.clear.frame(height: 4)
+            } else {
+                Toolbar(model: model, controller: controller, metrics: metrics)
+                    .padding(.horizontal, metrics.padding)
+                    .padding(.bottom, 6)
+                AgendaView(model: model, controller: controller, metrics: metrics)
+            }
         }
         .frame(width: metrics.panelWidth(weeks: preferences.bool(kShowWeeks)))
         .fixedSize()
