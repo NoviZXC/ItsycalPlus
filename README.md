@@ -19,7 +19,8 @@ I'm [Hans Quiroz](https://hansquiroz.com), and I made ItsycalPlus because I want
 ## Features
 
 - The menu bar icon shows today's date in a calendar. It can also show the month, the day of the week, or the date and time in your own format.
-- A glass panel with the month and your next events.
+- A glass panel with the month and your next events. To save space, it can open with only the month and show the rest when you click a day.
+- Leaves out the calendars you hide in Calendar, so you only choose them once.
 - Create and delete events. (To edit them, open your calendar app.)
 - See your reminders, including overdue ones, and check them off.
 - Join video meetings with one click.
@@ -37,6 +38,7 @@ I'm [Hans Quiroz](https://hansquiroz.com), and I made ItsycalPlus because I want
 |---|---|---|
 | **Panel** | Its own window style, with light and dark themes | A glass panel like Control Center's |
 | **Settings** | Four tabs in a small window | A window laid out like System Settings |
+| **Your calendars** | Choose them in its settings | Also leaves out the ones you hide in Calendar |
 | **Menu bar icon** | A filled or outlined date, a calendar grid or Itsycal's face | The date inside a calendar symbol that matches the icons around it |
 | **Interface code** | Objective-C and AppKit | Swift: SwiftUI, with AppKit for the menu bar and the panel's window |
 | **Updates** | Can check for updates by itself | Never connects to the internet; you download new versions |
@@ -68,6 +70,7 @@ You can set a shortcut that shows the panel in Settings. When it's showing:
 | ↑ ↓ | Previous or next year |
 | ⇧ and an arrow, or H J K L | Move the selected day |
 | Space | Today |
+| Return | Show or hide the events, when the panel opens with only the month |
 | ⌘N | New event |
 | ⌘J | Join the current meeting |
 | ⌘O | Open the calendar app |

@@ -97,6 +97,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let date else { return }
         model.go(to: date)
         if !panel.panel.isVisible { panel.show() }
+        model.showDetails(true)
     }
 
     /// Read a Gregorian yyyy-MM-dd date. The numbers are read directly
@@ -221,6 +222,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // More agenda days, or another first day of the week, can extend
         // the dates to fetch. Fetching does nothing if they're cached.
         on([kShowEventDays, kWeekStartDOW]) { [self] in model.eventCenter.fetchEvents() }
+        on([kFollowCalendarApp]) { [self] in model.eventCenter.updateCalendarsHiddenInCalendarApp() }
         // Completed reminders are only fetched when shown.
         on([kShowCompletedReminders]) { [self] in model.eventCenter.refetchAll() }
         on([kMenuBarIconType, kShowMonthInIcon, kShowDayOfWeekInIcon, kShowMeetingIndicator, kHideIcon, kBaselineOffset]) { [self] in

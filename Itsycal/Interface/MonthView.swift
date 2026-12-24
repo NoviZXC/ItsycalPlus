@@ -85,11 +85,14 @@ struct MonthView: View {
         }
         .gesture(SpatialTapGesture(count: 1).onEnded { tap in
             guard let date = self.date(at: tap.location, rows: rows, first: first) else { return }
-            model.select(date)
             // Double-clicking a day makes an event on it. Look at the click
             // count instead of using a double-tap gesture, which would
             // delay selecting the day.
-            if NSApp.currentEvent?.clickCount == 2 { controller.newEvent(reopen: true) }
+            let clicks = NSApp.currentEvent?.clickCount ?? 1
+            if clicks < 2 { return model.click(date) }
+            model.select(date)
+            model.showDetails(true)
+            if clicks == 2 { controller.newEvent(reopen: true) }
         })
     }
 
@@ -186,7 +189,7 @@ private struct DayCell: View, Equatable {
         .accessibilityElement()
         .accessibilityLabel(accessibilityLabel(for: date))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityAction { model.select(date) }
+        .accessibilityAction { model.click(date) }
     }
 
     private func tooltip(for date: MoDate) -> String {

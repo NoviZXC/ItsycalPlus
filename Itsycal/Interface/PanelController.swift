@@ -111,7 +111,11 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
         NSApp.unhideWithoutActivation()
         model.tick()
         model.updateToday()
+        model.eventCenter.updateCalendarsHiddenInCalendarApp()
+        model.showDetails(false)
         model.agendaChanged()
+        // Get the size right before showing it.
+        panel.contentView?.layoutSubtreeIfNeeded()
         position(initial: true)
         panel.makeKeyAndOrderFront(nil)
         hiddenSince = nil
@@ -139,6 +143,11 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
 
     func windowDidResize(_ notification: Notification) {
         position(initial: false)
+    }
+
+    func windowDidBecomeKey(_ notification: Notification) {
+        // When it's pinned, the user may come back to it from Calendar.
+        model.eventCenter.updateCalendarsHiddenInCalendarApp()
     }
 
     func windowDidResignKey(_ notification: Notification) {
@@ -269,6 +278,9 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
                     // Let it press the button that has the keyboard focus.
                     if KeyboardFocus.isOnButton { return false }
                     model.showToday()
+                case "\r" where preferences.bool(kShowOnlyMonth):
+                    if KeyboardFocus.isOnButton { return false }
+                    model.showDetails(!model.showsDetails)
                 case "w": preferences.toggle(kShowWeeks)
                 case ".": preferences.toggle(kShowLocation)
                 case "p": preferences.toggle(kPinItsycal)
@@ -409,7 +421,10 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
         }, onCancel: { [weak self] in self?.newEventPopover?.close() })
         let popover = popover(view, behavior: .applicationDefined)
         newEventPopover = popover
-        show(popover, at: newEventAnchor, edge: .minX)
+        // Its button is hidden when only the month shows, or may have just
+        // appeared.
+        panel.contentView?.layoutSubtreeIfNeeded()
+        show(popover, at: model.isCompact ? titleAnchor : newEventAnchor, edge: .minX)
     }
 
     /// The month title's frame, where the date field shows.
@@ -421,6 +436,7 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
             guard let self else { return }
             datePopover?.close()
             model.go(to: model.moDate(date))
+            model.showDetails(true)
         }
         let popover = popover(view, behavior: .transient)
         datePopover = popover

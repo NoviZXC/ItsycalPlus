@@ -30,6 +30,7 @@ NSString * const kBaselineOffset = @"BaselineOffset";
 NSString * const kEnableMeetingButtonIndefinitely = @"EnableMeetingButtonIndefinitely";
 NSString * const kDoNotDrawOutlineAroundCurrentMonth = @"DoNotDrawOutlineAroundCurrentMonth";
 NSString * const kShowDaysWithNoEventsInAgenda = @"ShowDaysWithNoEventsInAgenda";
+NSString * const kFollowCalendarApp = @"FollowCalendarApp";
 NSString * const kShowCompletedReminders = @"ShowCompletedReminders";
 NSString * const kShowOverdueReminders = @"ShowOverdueReminders";
 NSString * const kOverdueSectionExpanded = @"OverdueSectionExpanded";

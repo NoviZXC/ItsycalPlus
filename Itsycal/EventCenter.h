@@ -84,6 +84,14 @@
 // the list of selected calendars.
 - (void)updateSelectedCalendarsForIdentifier:(NSString *)identifier selected:(BOOL)selected;
 
+// Identifiers of the calendars the user has hidden in Calendar.app, or
+// an empty set if they prefer to ignore that (see kFollowCalendarApp).
+- (NSSet<NSString *> *)calendarsHiddenInCalendarApp;
+
+// Filter the events again if those calendars have changed. Calendar.app
+// doesn't notify other apps when they do.
+- (void)updateCalendarsHiddenInCalendarApp;
+
 // Clear cached events and refetch.
 - (void)refetchAll;
 

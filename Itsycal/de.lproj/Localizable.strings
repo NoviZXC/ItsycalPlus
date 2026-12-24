@@ -184,3 +184,6 @@ ItsycalPlus ist nützlicher, wenn es Ereignisse aus Ihren Kalendern anzeigen kan
 "Add Alert" = "Hinweis hinzufügen";
 "Based on Itsycal by Sanjay Madan" = "Basiert auf Itsycal von Sanjay Madan";
 "Open System Settings…" = "Systemeinstellungen öffnen…";
+"Show only the month until I click a day" = "Nur den Monat anzeigen, bis ich auf einen Tag klicke";
+"Hide the calendars I hide in Calendar" = "Kalender ausblenden, die ich in „Kalender“ ausblende";
+"Hidden in Calendar" = "In „Kalender“ ausgeblendet";

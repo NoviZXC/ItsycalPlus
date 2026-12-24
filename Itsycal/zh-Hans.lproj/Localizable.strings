@@ -184,3 +184,6 @@ ItsycalPlus is more useful when it can display events from your calendars. You c
 "Add Alert" = "添加提醒";
 "Based on Itsycal by Sanjay Madan" = "基于 Sanjay Madan 的 Itsycal";
 "Open System Settings…" = "打开系统设置…";
+"Show only the month until I click a day" = "点按日期前仅显示月份";
+"Hide the calendars I hide in Calendar" = "隐藏我在“日历”中隐藏的日历";
+"Hidden in Calendar" = "已在“日历”中隐藏";

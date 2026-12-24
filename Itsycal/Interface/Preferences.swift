@@ -14,6 +14,7 @@ func L(_ key: String) -> String {
 let kThemePreference = "ThemePreference"
 let kSizePreference = "SizePreference"
 let kNumRows = "MoCalendarNumRows"
+let kShowOnlyMonth = "ShowOnlyMonth"
 
 enum IconStyle: Int, CaseIterable {
     case calendar = 0, filled, outlined
@@ -48,6 +49,8 @@ final class Preferences {
             kSizePreference: 1,
             kNumRows: 6,
             kShowDaysWithNoEventsInAgenda: false,
+            kShowOnlyMonth: false,
+            kFollowCalendarApp: true,
             kShowCompletedReminders: true,
             kShowOverdueReminders: true,
             kOverdueSectionExpanded: false,

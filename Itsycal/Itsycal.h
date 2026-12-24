@@ -33,6 +33,7 @@ extern NSString * const kBaselineOffset;
 extern NSString * const kEnableMeetingButtonIndefinitely;
 extern NSString * const kDoNotDrawOutlineAroundCurrentMonth;
 extern NSString * const kShowDaysWithNoEventsInAgenda;
+extern NSString * const kFollowCalendarApp; // hide the calendars that are hidden in Calendar
 extern NSString * const kShowCompletedReminders;
 extern NSString * const kShowOverdueReminders;
 extern NSString * const kOverdueSectionExpanded;
