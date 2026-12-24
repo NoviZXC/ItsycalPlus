@@ -55,10 +55,9 @@ ItsycalPlus is a separate app, with its own name and settings. You can keep both
 
 1. Download the ZIP from the [latest release](https://github.com/NoviZXC/ItsycalPlus/releases/latest) and extract it.
 2. Drag **ItsycalPlus.app** into **Applications** and open it.
-3. The app isn't notarized by Apple, so macOS blocks it the first time. If you trust it, choose **Open Anyway** in **System Settings → Privacy & Security**.
-4. Allow access to your calendars when it asks. For reminders, choose **Show Reminders…** in **Settings → Events**.
+3. Allow access to your calendars when it asks. For reminders, choose **Show Reminders…** in **Settings → Events**.
 
-The first time you open it, ItsycalPlus asks whether to look for new versions once a day. When there's one, it shows what's new and you choose whether to install it. You can change this, install updates without being asked, or look for one right away in **Settings → General**. Updates are signed, and the app rejects any that aren't. macOS may ask for access to your calendars again after an update.
+The first time you open it, ItsycalPlus asks whether to look for new versions once a day. When there's one, it shows what's new and you choose whether to install it. You can change this, install updates without being asked, or look for one right away in **Settings → General**. Updates are signed, and the app rejects any that aren't. If you're updating from 1.2, macOS may ask for access to your calendars once more, because 1.2.1 is the first version notarized by Apple.
 
 Versions 1.0 and 1.1 can't update themselves, so download the latest one by hand.
 
