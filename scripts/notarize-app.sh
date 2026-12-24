@@ -48,12 +48,16 @@ codesign --verify --deep --strict "$app"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 ditto -c -k --keepParent "$app" "$work/app.zip"
-xcrun notarytool submit "$work/app.zip" --keychain-profile "$profile" --wait \
-    --output-format json > "$work/result.json"
-status="$(plutil -extract status raw "$work/result.json")"
+id="$(xcrun notarytool submit "$work/app.zip" --keychain-profile "$profile" \
+    --output-format json | plutil -extract id raw -)"
+echo "Sent to Apple: $id"
+# The status decides, whatever wait's exit code says.
+xcrun notarytool wait "$id" --keychain-profile "$profile" || true
+status="$(xcrun notarytool info "$id" --keychain-profile "$profile" \
+    --output-format json | plutil -extract status raw -)"
 if [ "$status" != Accepted ]; then
     echo "error: Apple answered \"$status\"" >&2
-    xcrun notarytool log "$(plutil -extract id raw "$work/result.json")" --keychain-profile "$profile" >&2
+    xcrun notarytool log "$id" --keychain-profile "$profile" >&2 || true
     exit 1
 fi
 xcrun stapler staple "$app"

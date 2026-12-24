@@ -39,7 +39,12 @@ minimum=$(plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist")
 name="ItsycalPlus-$version-macOS$minimum.zip"
 mkdir -p dist
 rm -f "dist/$name" "dist/$name.sha256" dist/appcast.xml
-ditto -c -k --keepParent "$app" "dist/$name"
+ditto -c -k --keepParent "$app" "$derived/$name"
+# Check what people will get, before there's anything in dist to upload.
+ditto -x -k "$derived/$name" "$derived/unpacked"
+xcrun stapler validate "$derived/unpacked/ItsycalPlus.app"
+spctl --assess --type execute --verbose=2 "$derived/unpacked/ItsycalPlus.app"
+mv "$derived/$name" "dist/$name"
 (cd dist && shasum -a 256 "$name" > "$name.sha256")
 
 # Sparkle's tools, from the same release as the framework in the project.
