@@ -1,6 +1,6 @@
 //
 //  SampleData.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 #if DEBUG

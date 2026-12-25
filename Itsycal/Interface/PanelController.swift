@@ -1,6 +1,6 @@
 //
 //  PanelController.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import SwiftUI
@@ -403,11 +403,11 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
         }
         NSApp.activate()
         guard model.eventCenter.calendarAccessGranted else {
-            return alert(L("Calendar access was denied."), L("ItsycalPlus is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars."))
+            return alert(L("Calendar access was denied."), L("Petit Cal is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars."))
         }
         let draft = NewEvent(eventCenter: model.eventCenter, calendar: model.calendar, day: model.nsDate(model.selected))
         guard draft.calendarID != nil else {
-            return alert(L("There are no modifiable calendars."), L("ItsycalPlus cannot create a new event unless there is at least one calendar you have permission to modify."))
+            return alert(L("There are no modifiable calendars."), L("Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify."))
         }
         detailPopover?.close()
         let view = NewEventView(event: draft, onSave: { [weak self] in

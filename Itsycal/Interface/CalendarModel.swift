@@ -1,6 +1,6 @@
 //
 //  CalendarModel.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import SwiftUI

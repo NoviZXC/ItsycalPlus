@@ -1,6 +1,6 @@
 //
 //  StatusItemController.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import AppKit
@@ -66,11 +66,10 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         guard let button = item.button else { return }
         showsMeeting = preferences.bool(kShowMeetingIndicator) && model.hasMeetingNow
         let hidesIcon = preferences.bool(kHideIcon) && clockFormat != nil
-        var accessibilityTitle = "ItsycalPlus"
+        var accessibilityTitle = "Petit Cal"
 
         if hidesIcon {
-            button.image = showsMeeting ? NSImage(named: "meetSolid") : nil
-            button.image?.isTemplate = true
+            button.image = showsMeeting ? MenuBarIcon.meeting : nil
             button.imagePosition = showsMeeting ? .imageLeft : .noImage
         } else {
             let text = iconText()
@@ -179,7 +178,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         menu.addItem(withTitle: L("Settings…"), action: #selector(showSettings), keyEquivalent: "").target = self
         menu.addItem(withTitle: L("Date & Time…"), action: #selector(showDateAndTime), keyEquivalent: "").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: L("Quit ItsycalPlus"), action: #selector(NSApplication.terminate), keyEquivalent: "").target = NSApp
+        menu.addItem(withTitle: L("Quit Petit Cal"), action: #selector(NSApplication.terminate), keyEquivalent: "").target = NSApp
         for item in menu.items { item.preferredImageVisibility = .hidden }
         return menu
     }
@@ -199,9 +198,12 @@ final class StatusItemController: NSObject, NSMenuDelegate {
 
 /// Draws the menu bar icon as a template image.
 enum MenuBarIcon {
+    /// Shows that there's a meeting now. Symbols are template images.
+    static var meeting: NSImage? { symbol("video.fill", size: 11) }
+
     static func image(day: Int, text: String, textWithoutDay: String?, style: IconStyle, meeting: Bool) -> NSImage? {
         var parts: [NSImage] = []
-        if meeting, let camera = symbol("video.fill", size: 11) { parts.append(camera) }
+        if meeting, let camera = Self.meeting { parts.append(camera) }
         if style == .calendar {
             if let calendar = symbol("\(day).calendar", size: 15.5) { parts.append(calendar) }
             // The day is already in the calendar, so it's not repeated.

@@ -1,9 +1,14 @@
 #!/bin/zsh
-# Build ItsycalPlus for others to download: signed with a Developer ID and
+# Build Petit Cal for others to download: signed with a Developer ID and
 # notarized by Apple (see notarize-app.sh for what that needs), without the
-# signing settings in Local.xcconfig. Writes the ZIP, its checksum and the
-# appcast to dist/. Upload all three to the release, because the app looks for
-# updates in the latest release's appcast.xml.
+# signing settings in Local.xcconfig. Writes to dist/ the ZIP to download, its
+# checksum, the ZIP the app updates itself with and the appcast. Upload all
+# four to the release, because the app looks for updates in the latest
+# release's appcast.xml.
+#
+# The app in the update's ZIP is still called ItsycalPlus.app, its name before
+# 1.3. Copies of 1.2 only accept an update with that name, because the bundle
+# identifier changed too. Later ones find it by its identifier.
 #
 # Usage: package-release.sh notes.md
 # The notes are what the app shows when there's an update. The appcast is
@@ -17,7 +22,10 @@ cd "${0:A:h}/.."
 # Installed copies compare this number to know if an update is newer.
 build() { grep -m1 -o 'CURRENT_PROJECT_VERSION = [0-9]*' | grep -o '[0-9]*$' }
 last=$(git describe --tags --abbrev=0 --match 'v*')
-if (( $(build < Itsycal.xcodeproj/project.pbxproj) <= $(git show "$last:Itsycal.xcodeproj/project.pbxproj" | build) )); then
+project=PetitCal.xcodeproj/project.pbxproj
+# The project's name before 1.3.
+git cat-file -e "$last:$project" 2>/dev/null && old=$project || old=Itsycal.xcodeproj/project.pbxproj
+if (( $(build < $project) <= $(git show "$last:$old" | build) )); then
     echo "Raise CURRENT_PROJECT_VERSION: it has to be higher than in $last" >&2
     exit 1
 fi
@@ -26,24 +34,32 @@ derived=$(mktemp -d)
 trap 'rm -rf "$derived"' EXIT
 
 # notarize-app.sh signs it afterwards, including what's inside Sparkle.
-xcodebuild -quiet -project Itsycal.xcodeproj -scheme Itsycal -configuration Release \
+xcodebuild -quiet -project PetitCal.xcodeproj -scheme PetitCal -configuration Release \
     -derivedDataPath "$derived" \
     CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= CODE_SIGN_STYLE=Manual ENABLE_HARDENED_RUNTIME=NO \
     CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES \
     DSTROOT="$derived/root" INSTALL_PATH=/ SKIP_INSTALL=NO build
 
-app=$(find "$derived" -name ItsycalPlus.app -type d -prune | head -1)
-scripts/notarize-app.sh "$app" Itsycal/Itsycal.entitlements
+app=$(find "$derived" -name "Petit Cal.app" -type d -prune | head -1)
+scripts/notarize-app.sh "$app" Itsycal/PetitCal.entitlements
 version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
 minimum=$(plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist")
-name="ItsycalPlus-$version-macOS$minimum.zip"
+name="PetitCal-$version-macOS$minimum.zip"
+update="PetitCal-$version-update.zip"
 mkdir -p dist
-rm -f "dist/$name" "dist/$name.sha256" dist/appcast.xml
+rm -f "dist/$name" "dist/$name.sha256" "dist/$update" dist/appcast.xml
 ditto -c -k --keepParent "$app" "$derived/$name"
+mkdir "$derived/renamed"
+ditto "$app" "$derived/renamed/ItsycalPlus.app"
+ditto -c -k --keepParent "$derived/renamed/ItsycalPlus.app" "$derived/$update"
 # Check what people will get, before there's anything in dist to upload.
-ditto -x -k "$derived/$name" "$derived/unpacked"
-xcrun stapler validate "$derived/unpacked/ItsycalPlus.app"
-spctl --assess --type execute --verbose=2 "$derived/unpacked/ItsycalPlus.app"
+for zip in $name $update; do
+    ditto -x -k "$derived/$zip" "$derived/unpacked"
+done
+for unpacked in "Petit Cal.app" ItsycalPlus.app; do
+    xcrun stapler validate "$derived/unpacked/$unpacked"
+    spctl --assess --type execute --verbose=2 "$derived/unpacked/$unpacked"
+done
 mv "$derived/$name" "dist/$name"
 (cd dist && shasum -a 256 "$name" > "$name.sha256")
 
@@ -54,11 +70,12 @@ curl -fsSL -o "$derived/sparkle.tar.xz" "https://github.com/sparkle-project/Spar
 echo "$checksum  $derived/sparkle.tar.xz" | shasum -a 256 -c - > /dev/null
 mkdir "$derived/sparkle" "$derived/updates"
 tar -xJf "$derived/sparkle.tar.xz" -C "$derived/sparkle"
-cp "dist/$name" "$derived/updates/"
-cp "$notes" "$derived/updates/${name%.zip}.md"
+cp "$derived/$update" "$derived/updates/"
+cp "$notes" "$derived/updates/${update%.zip}.md"
 "$derived/sparkle/bin/generate_appcast" --account ItsycalPlus --maximum-deltas 0 --embed-release-notes \
-    --download-url-prefix "https://github.com/NoviZXC/ItsycalPlus/releases/download/v$version/" \
-    --link https://github.com/NoviZXC/ItsycalPlus/releases "$derived/updates"
+    --download-url-prefix "https://github.com/NoviZXC/PetitCal/releases/download/v$version/" \
+    --link https://github.com/NoviZXC/PetitCal/releases "$derived/updates"
 grep -q 'sparkle:edSignature=' "$derived/updates/appcast.xml"
+mv "$derived/$update" "dist/$update"
 cp "$derived/updates/appcast.xml" dist/appcast.xml
 echo "dist/$name"

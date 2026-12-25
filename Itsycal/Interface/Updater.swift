@@ -1,6 +1,6 @@
 //
 //  Updater.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import AppKit

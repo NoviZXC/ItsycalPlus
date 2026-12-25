@@ -1,6 +1,6 @@
 //
 //  EventDetailView.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import SwiftUI

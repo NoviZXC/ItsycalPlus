@@ -26,7 +26,7 @@
 "15 minutes before" = "15 minutos antes";
 "30 minutes before" = "30 minutos antes";
 "31 days" = "31 días";
-"About ItsycalPlus" = "Acerca de ItsycalPlus";
+"About Petit Cal" = "Acerca de Petit Cal";
 /* About prefs tab label */
 "About" = "Acerca de";
 "Add Location or Video Call" = "Agregar ubicación o videollamada";
@@ -43,9 +43,9 @@
 "Calendar" = "Calendario";
 "Calendar access denied.
 
-ItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "Acceso denegado.
+Petit Cal is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "Acceso denegado.
 
-ItsycalPlus es más útil cuando puede mostrar los eventos de sus calendarios. Puede cambiar esta configuración en Ajustes del Sistema › Privacidad y seguridad › Calendarios";
+Petit Cal es más útil cuando puede mostrar los eventos de sus calendarios. Puede cambiar esta configuración en Ajustes del Sistema › Privacidad y seguridad › Calendarios";
 "Calendar access was denied." = "Acceso denegado.";
 "Cancel" = "Cancelar";
 /* Timer menu item; %@ is the time left, like 7:42 */
@@ -88,8 +88,8 @@ ItsycalPlus es más útil cuando puede mostrar los eventos de sus calendarios. P
 "Help…" = "Ayuda…";
 "Hide icon" = "Ocultar icono";
 "Highlight:" = "Resaltar:";
-"ItsycalPlus cannot create a new event unless there is at least one calendar you have permission to modify." = "ItsycalPlus no puede crear un nuevo evento si no hay al menos un calendario con permisos para ser modificado.";
-"ItsycalPlus is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "ItsycalPlus es más útil cuando le permite agregar eventos a sus calendarios. Puede cambiar esta configuración en Ajustes del Sistema › Privacidad y seguridad › Calendarios.";
+"Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "Petit Cal no puede crear un nuevo evento si no hay al menos un calendario con permisos para ser modificado.";
+"Petit Cal is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "Petit Cal es más útil cuando le permite agregar eventos a sus calendarios. Puede cambiar esta configuración en Ajustes del Sistema › Privacidad y seguridad › Calendarios.";
 /* Button in the event popover that joins the event's video meeting (Zoom, Teams, etc.) */
 "Join" = "Unirse";
 "Keyboard shortcut" = "Atajo de teclado";
@@ -124,11 +124,11 @@ ItsycalPlus es más útil cuando puede mostrar los eventos de sus calendarios. P
 "Outlined date" = "Fecha con contorno";
 /* Heading of the agenda's section of overdue reminders */
 "Overdue" = "Vencidos";
-/* Tooltip for the pin button, which keeps ItsycalPlus's window open */
-"Pin ItsycalPlus" = "Fijar ItsycalPlus";
+/* Tooltip for the pin button, which keeps Petit Cal's window open */
+"Pin Petit Cal" = "Fijar Petit Cal";
 /* Tooltip for the calendar's button that shows the previous month */
 "Previous Month" = "Mes anterior";
-"Quit ItsycalPlus" = "Salir de ItsycalPlus";
+"Quit Petit Cal" = "Salir de Petit Cal";
 /* Heading in Settings before reminders access is granted */
 "Reminders" = "Recordatorios";
 "Reminders access denied. You can change this setting in System Settings › Privacy & Security › Reminders" = "Acceso a Recordatorios denegado. Puede cambiar esta configuración en Ajustes del Sistema › Privacidad y seguridad › Recordatorios";
@@ -172,15 +172,15 @@ ItsycalPlus es más útil cuando puede mostrar los eventos de sus calendarios. P
 "Today" = "Hoy";
 "Top right of screen" = "Arriba a la derecha de la pantalla";
 "Tuesday" = "Martes";
-/* Tooltip for the pin button while ItsycalPlus is pinned */
-"Unpin ItsycalPlus" = "Dejar de fijar ItsycalPlus";
+/* Tooltip for the pin button while Petit Cal is pinned */
+"Unpin Petit Cal" = "Dejar de fijar Petit Cal";
 "Use colored dots" = "Usar puntos de colores";
 "Wednesday" = "Miércoles";
 "Window position:" = "Posición de la ventana:";
 "You're deleting an event." = "Está eliminando un evento.";
 /* Spanning event ends */
 "ends" = "finaliza a las";
-/* New in ItsycalPlus */
+/* New in Petit Cal */
 "Add Alert" = "Agregar aviso";
 "Based on Itsycal by Sanjay Madan" = "Basado en Itsycal, de Sanjay Madan";
 "Open System Settings…" = "Abrir Ajustes del Sistema…";
@@ -192,4 +192,4 @@ ItsycalPlus es más útil cuando puede mostrar los eventos de sus calendarios. P
 "Updates" = "Actualizaciones";
 "Check Now" = "Buscar ahora";
 "Update to %@" = "Actualizar a la %@";
-"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "Las actualizaciones vienen de GitHub. ItsycalPlus no se conecta a nada más.";
+"Updates come from GitHub. Petit Cal doesn't connect to anything else." = "Las actualizaciones vienen de GitHub. Petit Cal no se conecta a nada más.";

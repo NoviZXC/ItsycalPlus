@@ -1,6 +1,6 @@
 //
 //  PanelView.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import SwiftUI
@@ -10,7 +10,9 @@ struct PanelView: View {
     let model: CalendarModel
     let controller: PanelController
     @State private var preferences = Preferences.shared
+    #if !APP_STORE
     @State private var updater = Updater.shared
+    #endif
 
     var body: some View {
         let metrics = preferences.metrics
@@ -22,11 +24,13 @@ struct PanelView: View {
             MonthView(model: model, controller: controller, metrics: metrics)
                 .padding(.horizontal, metrics.padding)
             RowsHandle(model: model, metrics: metrics)
+            #if !APP_STORE
             if let version = updater.newVersion {
                 UpdateButton(version: version, metrics: metrics) { updater.check() }
                     .padding(.horizontal, metrics.padding)
                     .padding(.bottom, 6)
             }
+            #endif
             if model.isCompact {
                 Color.clear.frame(height: 4)
             } else {
@@ -43,6 +47,7 @@ struct PanelView: View {
     }
 }
 
+#if !APP_STORE
 /// Says that there's a new version. Clicking it shows what's new.
 private struct UpdateButton: View {
     let version: String
@@ -63,6 +68,7 @@ private struct UpdateButton: View {
         .tracksKeyboardFocus()
     }
 }
+#endif
 
 // MARK: - Header
 
@@ -193,12 +199,12 @@ private struct Toolbar: View {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { controller.newEventAnchor = $0 }
             Spacer()
             let isPinned = preferences.bool(kPinItsycal)
-            GlyphButton(isPinned ? "pin.fill" : "pin", isPinned ? L("Unpin ItsycalPlus") : L("Pin ItsycalPlus"), "P", metrics, isOn: isPinned) {
+            GlyphButton(isPinned ? "pin.fill" : "pin", isPinned ? L("Unpin Petit Cal") : L("Pin Petit Cal"), "P", metrics, isOn: isPinned) {
                 preferences.toggle(kPinItsycal)
             }
             GlyphButton("calendar", L("Open Calendar"), "⌘O", metrics) { controller.openCalendar() }
             Menu {
-                Button(L("About ItsycalPlus")) { controller.onSettings(.about) }
+                Button(L("About Petit Cal")) { controller.onSettings(.about) }
                 Divider()
                 Button(L("Go to Date…")) { controller.showGoToDate() }
                     .keyboardShortcut("t", modifiers: [.command, .shift])
@@ -209,7 +215,7 @@ private struct Toolbar: View {
                 Divider()
                 Button(L("Help…")) { Links.openHelp() }
                 Divider()
-                Button(L("Quit ItsycalPlus")) { NSApp.terminate(nil) }
+                Button(L("Quit Petit Cal")) { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
             } label: {
                 GlyphLabel(symbol: "ellipsis", metrics: metrics, isHovered: isMenuHovered)

@@ -26,7 +26,7 @@
 "15 minutes before" = "15 分钟前";
 "30 minutes before" = "30 分钟前";
 "31 days" = "31 天";
-"About ItsycalPlus" = "关于 ItsycalPlus";
+"About Petit Cal" = "关于 Petit Cal";
 /* About prefs tab label */
 "About" = "关于";
 "Add Location or Video Call" = "添加位置或视频通话";
@@ -43,9 +43,9 @@
 "Calendar" = "日历";
 "Calendar access denied.
 
-ItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "日历访问被拒绝。
+Petit Cal is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "日历访问被拒绝。
 
-当 ItsycalPlus 可以显示你的日历事件时会更好用。你可以在 “系统设置 › 隐私与安全 › 日历” 中更改此设置。";
+当 Petit Cal 可以显示你的日历事件时会更好用。你可以在 “系统设置 › 隐私与安全 › 日历” 中更改此设置。";
 "Calendar access was denied." = "日历访问被拒绝。";
 "Cancel" = "取消";
 /* Timer menu item; %@ is the time left, like 7:42 */
@@ -88,8 +88,8 @@ ItsycalPlus is more useful when it can display events from your calendars. You c
 "Help…" = "帮助…";
 "Hide icon" = "隐藏图标";
 "Highlight:" = "高亮：";
-"ItsycalPlus cannot create a new event unless there is at least one calendar you have permission to modify." = "除非有至少一个有权限修改的日历，否则 ItsycalPlus 无法创建新事件。";
-"ItsycalPlus is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "当你允许 ItsycalPlus 将事件添加到你的日历中时会更好用。你可以在 “系统设置 › 隐私与安全 › 日历” 中更改此设置。";
+"Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "除非有至少一个有权限修改的日历，否则 Petit Cal 无法创建新事件。";
+"Petit Cal is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "当你允许 Petit Cal 将事件添加到你的日历中时会更好用。你可以在 “系统设置 › 隐私与安全 › 日历” 中更改此设置。";
 /* Button in the event popover that joins the event's video meeting (Zoom, Teams, etc.) */
 "Join" = "加入";
 "Keyboard shortcut" = "键盘快捷键";
@@ -124,11 +124,11 @@ ItsycalPlus is more useful when it can display events from your calendars. You c
 "Outlined date" = "空心日期";
 /* Heading of the agenda's section of overdue reminders */
 "Overdue" = "已过期";
-/* Tooltip for the pin button, which keeps ItsycalPlus's window open */
-"Pin ItsycalPlus" = "固定 ItsycalPlus";
+/* Tooltip for the pin button, which keeps Petit Cal's window open */
+"Pin Petit Cal" = "固定 Petit Cal";
 /* Tooltip for the calendar's button that shows the previous month */
 "Previous Month" = "上个月";
-"Quit ItsycalPlus" = "退出 ItsycalPlus";
+"Quit Petit Cal" = "退出 Petit Cal";
 /* Heading in Settings before reminders access is granted */
 "Reminders" = "提醒事项";
 "Reminders access denied. You can change this setting in System Settings › Privacy & Security › Reminders" = "提醒事项访问被拒绝。你可以在 “系统设置 › 隐私与安全 › 提醒事项” 中更改此设置。";
@@ -172,15 +172,15 @@ ItsycalPlus is more useful when it can display events from your calendars. You c
 "Today" = "今天";
 "Top right of screen" = "屏幕右上角";
 "Tuesday" = "星期二";
-/* Tooltip for the pin button while ItsycalPlus is pinned */
-"Unpin ItsycalPlus" = "取消固定 ItsycalPlus";
+/* Tooltip for the pin button while Petit Cal is pinned */
+"Unpin Petit Cal" = "取消固定 Petit Cal";
 "Use colored dots" = "使用彩色圆点";
 "Wednesday" = "星期三";
 "Window position:" = "窗口位置：";
 "You're deleting an event." = "你正在删除事件。";
 /* Spanning event ends */
 "ends" = "结束时间";
-/* New in ItsycalPlus */
+/* New in Petit Cal */
 "Add Alert" = "添加提醒";
 "Based on Itsycal by Sanjay Madan" = "基于 Sanjay Madan 的 Itsycal";
 "Open System Settings…" = "打开系统设置…";
@@ -192,4 +192,4 @@ ItsycalPlus is more useful when it can display events from your calendars. You c
 "Updates" = "更新";
 "Check Now" = "立即检查";
 "Update to %@" = "更新到 %@";
-"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "更新来自 GitHub。ItsycalPlus 不会连接到其他任何地方。";
+"Updates come from GitHub. Petit Cal doesn't connect to anything else." = "更新来自 GitHub。Petit Cal 不会连接到其他任何地方。";
