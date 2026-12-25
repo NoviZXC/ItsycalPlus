@@ -122,11 +122,16 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
     }
 
     #if DEBUG
-    /// Show the panel below other windows without making it key.
+    /// Show the panel below other windows without making it key, in the
+    /// middle of the screen, where there's room around it for a screenshot.
     func showBehind() {
         position(initial: true)
         panel.level = .normal
         panel.orderBack(nil)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [self] in
+            let x = (screenFrame.midX + 200).rounded(), y = (screenFrame.midY + panel.frame.height / 2).rounded()
+            panel.setFrameTopLeftPoint(NSPoint(x: x, y: y))
+        }
     }
     #endif
 
@@ -402,13 +407,21 @@ final class PanelController: NSObject, NSWindowDelegate, NSPopoverDelegate {
             if !reopen { return }
         }
         NSApp.activate()
-        guard model.eventCenter.calendarAccessGranted else {
+        #if DEBUG
+        let canAdd = SampleData.isEnabled || model.eventCenter.calendarAccessGranted
+        #else
+        let canAdd = model.eventCenter.calendarAccessGranted
+        #endif
+        guard canAdd else {
             return alert(L("Calendar access was denied."), L("Petit Cal is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars."))
         }
         let draft = NewEvent(eventCenter: model.eventCenter, calendar: model.calendar, day: model.nsDate(model.selected))
         guard draft.calendarID != nil else {
             return alert(L("There are no modifiable calendars."), L("Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify."))
         }
+        #if DEBUG
+        if SampleData.showsScreen { (draft.title, draft.location) = ("Coffee with Leo", "Corner Café") }
+        #endif
         detailPopover?.close()
         let view = NewEventView(event: draft, onSave: { [weak self] in
             guard let self else { return }

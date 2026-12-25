@@ -46,10 +46,20 @@ enum SampleData {
 
     /// Show one of the screens in a window behind the others, without
     /// making the app active: `-SampleScreen new`, `detail`, `date`, `panel` or the
-    /// name of a settings pane.
-    static func showScreen(model: CalendarModel, showPanel: () -> Void) {
+    /// name of a settings pane. `panel-new` and `panel-detail` also show the
+    /// popover, the second one next to the point at `-SampleY` in the panel.
+    static func showScreen(model: CalendarModel, panel: PanelController) {
         guard let name = UserDefaults.standard.string(forKey: "SampleScreen") else { return }
-        if name == "panel" { return showPanel() }
+        if name.hasPrefix("panel") {
+            panel.showBehind()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                if name == "panel-new" { panel.newEvent() }
+                if name == "panel-detail", let info = model.events(on: model.today).first(where: { $0.meetingURL != nil }) {
+                    panel.showDetail(info, at: CGRect(x: 14, y: UserDefaults.standard.double(forKey: "SampleY"), width: 200, height: 1))
+                }
+            }
+            return
+        }
         let content: NSViewController
         if name == "new" {
             let event = NewEvent(eventCenter: model.eventCenter, calendar: model.calendar, day: Date())
@@ -108,7 +118,7 @@ enum SampleData {
 
         let hour = calendar.component(.hour, from: Date())
         add(0, "Design week", family, days: 3)
-        add(0, "Breakfast with Ana", home, hour: 0, minutes: 30, location: "Corner Café")
+        add(0, "Breakfast with Ana", home, hour: max(hour - 2, 0), minutes: 30, location: "Corner Café")
         add(0, "Weekly planning", work, hour: hour, minutes: 90, notes: "Agenda: https://example.com/agenda\nBring the numbers.", repeats: true, meeting: "https://meet.example.com/abc-defg-hij")
         remind(0, "Water the plants", completed: true)
         remind(0, "Send the invoice", hour: 23)

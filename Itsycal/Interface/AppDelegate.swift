@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         tick()
         if !launchURLs.isEmpty { application(NSApp, open: launchURLs) }
         #if DEBUG
-        if SampleData.isEnabled { SampleData.showScreen(model: model, showPanel: panel.showBehind) }
+        if SampleData.isEnabled { SampleData.showScreen(model: model, panel: panel) }
         if SampleData.showsScreen { return }
         #endif
         #if !APP_STORE
