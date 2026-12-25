@@ -1,6 +1,6 @@
 //
 //  CalendarApp.m
-//  ItsycalPlus
+//  Petit Cal
 //
 //  From Itsycal's ViewController.m, created by Sanjay Madan.
 //

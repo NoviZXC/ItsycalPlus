@@ -26,7 +26,7 @@
 "15 minutes before" = "15 minut předem";
 "30 minutes before" = "30 minut předem";
 "31 days" = "31 dnů";
-"About ItsycalPlus" = "O aplikaci ItsycalPlus";
+"About Petit Cal" = "O aplikaci Petit Cal";
 /* About prefs tab label */
 "About" = "O aplikaci";
 "Add Location or Video Call" = "Přidejte místo nebo videohovor";
@@ -43,9 +43,9 @@
 "Calendar" = "Kalendář";
 "Calendar access denied.
 
-ItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "Přístup ke kalendáři byl odepřen.
+Petit Cal is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars" = "Přístup ke kalendáři byl odepřen.
 
-ItsycalPlus je užitečnější, pokud může zobrazovat události z vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře";
+Petit Cal je užitečnější, pokud může zobrazovat události z vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře";
 "Calendar access was denied." = "Přístup ke kalendáři byl odepřen.";
 "Cancel" = "Zrušit";
 /* Timer menu item; %@ is the time left, like 7:42 */
@@ -86,10 +86,12 @@ ItsycalPlus je užitečnější, pokud může zobrazovat události z vašich ka
 "Go to date" = "Přejít na datum";
 "Help" = "Nápověda";
 "Help…" = "Nápověda…";
+"Privacy" = "Soukromí";
+"Privacy Policy" = "Zásady ochrany soukromí";
 "Hide icon" = "Skrýt ikonu";
 "Highlight:" = "Zvýraznit:";
-"ItsycalPlus cannot create a new event unless there is at least one calendar you have permission to modify." = "ItsycalPlus nemůže vytvořit novou událost, pokud nemáte oprávnění k úpravám alespoň v jednom kalendáři.";
-"ItsycalPlus is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "ItsycalPlus je užitečnější, pokud mu povolíte přidávat události do vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře.";
+"Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "Petit Cal nemůže vytvořit novou událost, pokud nemáte oprávnění k úpravám alespoň v jednom kalendáři.";
+"Petit Cal is more useful when you allow it to add events to your calendars. You can change this setting in System Settings › Privacy & Security › Calendars." = "Petit Cal je užitečnější, pokud mu povolíte přidávat události do vašich kalendářů. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Kalendáře.";
 /* Button in the event popover that joins the event's video meeting (Zoom, Teams, etc.) */
 "Join" = "Připojit";
 "Keyboard shortcut" = "Klávesová zkratka";
@@ -124,11 +126,11 @@ ItsycalPlus je užitečnější, pokud může zobrazovat události z vašich ka
 "Outlined date" = "Datum s obrysem";
 /* Heading of the agenda's section of overdue reminders */
 "Overdue" = "Po termínu";
-/* Tooltip for the pin button, which keeps ItsycalPlus's window open */
-"Pin ItsycalPlus" = "Přišpendlit ItsycalPlus";
+/* Tooltip for the pin button, which keeps Petit Cal's window open */
+"Pin Petit Cal" = "Přišpendlit Petit Cal";
 /* Tooltip for the calendar's button that shows the previous month */
 "Previous Month" = "Předchozí měsíc";
-"Quit ItsycalPlus" = "Ukončit ItsycalPlus";
+"Quit Petit Cal" = "Ukončit Petit Cal";
 /* Heading in Settings before reminders access is granted */
 "Reminders" = "Připomínky";
 "Reminders access denied. You can change this setting in System Settings › Privacy & Security › Reminders" = "Přístup k připomínkám byl odepřen. Toto nastavení můžete změnit v Nastavení systému › Soukromí a zabezpečení › Připomínky";
@@ -172,15 +174,15 @@ ItsycalPlus je užitečnější, pokud může zobrazovat události z vašich ka
 "Today" = "Dnes";
 "Top right of screen" = "Vpravo nahoře na obrazovce";
 "Tuesday" = "úterý";
-/* Tooltip for the pin button while ItsycalPlus is pinned */
-"Unpin ItsycalPlus" = "Odšpendlit ItsycalPlus";
+/* Tooltip for the pin button while Petit Cal is pinned */
+"Unpin Petit Cal" = "Odšpendlit Petit Cal";
 "Use colored dots" = "Používat barevné tečky";
 "Wednesday" = "středa";
 "Window position:" = "Umístění okna:";
 "You're deleting an event." = "Mažete událost.";
 /* Spanning event ends */
 "ends" = "končí";
-/* New in ItsycalPlus */
+/* New in Petit Cal */
 "Add Alert" = "Přidat upozornění";
 "Based on Itsycal by Sanjay Madan" = "Založeno na Itsycal od Sanjaye Madana";
 "Open System Settings…" = "Otevřít Nastavení systému…";
@@ -192,4 +194,4 @@ ItsycalPlus je užitečnější, pokud může zobrazovat události z vašich ka
 "Updates" = "Aktualizace";
 "Check Now" = "Zkontrolovat";
 "Update to %@" = "Aktualizovat na %@";
-"Updates come from GitHub. ItsycalPlus doesn't connect to anything else." = "Aktualizace pocházejí z GitHubu. K ničemu jinému se ItsycalPlus nepřipojuje.";
+"Updates come from GitHub. Petit Cal doesn't connect to anything else." = "Aktualizace pocházejí z GitHubu. K ničemu jinému se Petit Cal nepřipojuje.";

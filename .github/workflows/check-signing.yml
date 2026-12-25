@@ -3,7 +3,7 @@ name: Check Signing Settings
 on:
   pull_request:
     paths:
-      - 'Itsycal.xcodeproj/project.pbxproj'
+      - 'PetitCal.xcodeproj/project.pbxproj'
 
 jobs:
   check:
@@ -15,8 +15,9 @@ jobs:
 
       - name: Fail if signing settings were modified
         run: |
-          if git diff origin/${{ github.base_ref }}...HEAD -- Itsycal.xcodeproj/project.pbxproj \
-            | grep -E '^\+.*(DEVELOPMENT_TEAM|DevelopmentTeam|ProvisioningStyle)'; then
+          if git diff origin/${{ github.base_ref }}...HEAD -- PetitCal.xcodeproj/project.pbxproj \
+            | grep -E '^\+.*(DEVELOPMENT_TEAM|DevelopmentTeam|ProvisioningStyle)' \
+            | grep -v 'DEVELOPMENT_TEAM = "";'; then
             echo ""
             echo "ERROR: This PR modifies code signing settings in project.pbxproj."
             echo "Please revert those changes before submitting."

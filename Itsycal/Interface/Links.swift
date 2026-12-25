@@ -1,6 +1,6 @@
 //
 //  Links.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import AppKit
@@ -9,12 +9,19 @@ import UniformTypeIdentifiers
 /// Opens things in other apps.
 @MainActor
 enum Links {
-    static let project = URL(string: "https://github.com/NoviZXC/ItsycalPlus")!
+    static let project = URL(string: "https://github.com/NoviZXC/PetitCal")!
+    static let privacy = URL(string: "https://github.com/NoviZXC/PetitCal/blob/master/PRIVACY.md")!
+#if APP_STORE
+    // The README is about the version from GitHub.
+    static let help = URL(string: "https://github.com/NoviZXC/PetitCal/blob/master/HELP.md")!
+#else
+    static let help = project
+#endif
     static let itsycal = URL(string: "https://www.mowglii.com/itsycal/")!
-    static let datePatterns = URL(string: "https://mowglii.com/itsycal/datetime.html")!
+    static let datePatterns = URL(string: "https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table")!
 
     static func openHelp() {
-        NSWorkspace.shared.open(project)
+        NSWorkspace.shared.open(help)
     }
 
     static func openDateAndTimeSettings() {

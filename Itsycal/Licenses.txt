@@ -1,9 +1,10 @@
-ItsycalPlus is based on Itsycal and includes MASShortcut and Sparkle.
+Petit Cal is based on Itsycal and includes MASShortcut. The version from GitHub also includes Sparkle.
 
-== Itsycal and ItsycalPlus ==
+== Itsycal and Petit Cal ==
 
 The MIT License (MIT)
 Copyright (c) 2016 Sanjay Madan
+Copyright (c) 2026 Hans Quiroz
 
 Permission is hereby granted, free of charge, to any person
 obtaining a copy of this software and associated documentation

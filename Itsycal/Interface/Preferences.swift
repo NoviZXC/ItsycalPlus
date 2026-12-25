@@ -1,6 +1,6 @@
 //
 //  Preferences.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import SwiftUI

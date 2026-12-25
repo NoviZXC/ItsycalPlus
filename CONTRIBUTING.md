@@ -1,13 +1,13 @@
-# Contributing to ItsycalPlus
+# Contributing to Petit Cal
 
 Thank you for your interest in contributing!
 
 ## Setting Up Code Signing
 
-ItsycalPlus uses a local xcconfig file to manage code signing so that your
+Petit Cal uses a local xcconfig file to manage code signing so that your
 personal signing settings are never committed to the repository.
 
-Before opening `Itsycal.xcodeproj`, copy the example config:
+Before opening `PetitCal.xcodeproj`, copy the example config:
 
 ```
 cp Local.xcconfig.example Local.xcconfig
@@ -33,7 +33,7 @@ CODE_SIGN_STYLE = Manual
 
 Make sure your PR does not include changes to `DEVELOPMENT_TEAM`,
 `DevelopmentTeam`, or `ProvisioningStyle` in
-`Itsycal.xcodeproj/project.pbxproj`. If you see those in your diff,
+`PetitCal.xcodeproj/project.pbxproj`. If you see those in your diff,
 revert them — they are the result of Xcode writing your local signing
 settings into the project file. Setting up `Local.xcconfig` as described
 above will prevent this from happening.

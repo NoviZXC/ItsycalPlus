@@ -1,6 +1,6 @@
 //
 //  CalendarApp.h
-//  ItsycalPlus
+//  Petit Cal
 //
 
 #import <Foundation/Foundation.h>

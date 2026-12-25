@@ -1,6 +1,6 @@
 //
 //  AppDelegate.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import AppKit
@@ -13,6 +13,9 @@ enum Main {
     @MainActor static let delegate = AppDelegate()
 
     @MainActor static func main() {
+        #if !APP_STORE
+        Migration.run()
+        #endif
         NSApplication.shared.delegate = delegate
         NSApplication.shared.run()
     }
@@ -35,10 +38,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if !APP_STORE
         // The user can put their own beep.mp3 in this folder.
         if let folder = supportFolder {
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         }
+        #endif
         NSApp.appearance = preferences.appearance
 
         model = CalendarModel()
@@ -66,14 +71,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         tick()
         if !launchURLs.isEmpty { application(NSApp, open: launchURLs) }
         #if DEBUG
-        if SampleData.isEnabled { SampleData.showScreen(model: model, showPanel: panel.showBehind) }
+        if SampleData.isEnabled { SampleData.showScreen(model: model, panel: panel) }
         if SampleData.showsScreen { return }
         #endif
+        #if !APP_STORE
         Updater.shared.isIdle = { [weak self] in
             guard let self else { return false }
             return !panel.panel.isVisible && !settings.isVisible && !statusItem.isBusy
         }
         Updater.shared.start()
+        #endif
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -86,14 +93,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.show(pane)
     }
 
+    #if !APP_STORE
     private var supportFolder: URL? {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
-            .appending(path: Bundle.main.bundleIdentifier ?? "ItsycalPlus", directoryHint: .isDirectory)
+            .appending(path: Bundle.main.bundleIdentifier ?? "PetitCal", directoryHint: .isDirectory)
     }
+    #endif
 
     // MARK: URLs
 
-    /// itsycalplus://date/now or itsycalplus://date/yyyy-MM-dd
+    /// petitcal://date/now or petitcal://date/yyyy-MM-dd. The version from
+    /// GitHub also opens itsycalplus://, from before the app was renamed.
     func application(_ application: NSApplication, open urls: [URL]) {
         // A URL that launches the app arrives before it finishes launching.
         guard model != nil else { return launchURLs = urls }
@@ -145,7 +155,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             lastMinute = time
             // Dim past events and enable meeting buttons.
             if panel.panel.isVisible { model.tick() }
+            #if !APP_STORE
             Updater.shared.installIfIdle()
+            #endif
         }
         // Go back to today 10 minutes after the panel was hidden.
         if let hidden = panel.hiddenSince, time - hidden > 599.5 {
@@ -159,9 +171,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let time = Calendar.current.dateComponents([.minute, .second], from: now)
         guard preferences.bool(kBeepBeepOnTheHour), time.minute == 0, time.second == 0 else { return }
         var sound = NSSound(named: "beep")
+        #if !APP_STORE
         if let custom = supportFolder?.appending(path: "beep.mp3"), FileManager.default.fileExists(atPath: custom.path) {
             sound = NSSound(contentsOf: custom, byReference: false)
         }
+        #endif
         // Cap the volume so it's not too loud.
         let cap: Float = 0.12
         let volume = Self.systemVolume() ?? 1
@@ -229,7 +243,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // More agenda days, or another first day of the week, can extend
         // the dates to fetch. Fetching does nothing if they're cached.
         on([kShowEventDays, kWeekStartDOW]) { [self] in model.eventCenter.fetchEvents() }
+        #if !APP_STORE
         on([kFollowCalendarApp]) { [self] in model.eventCenter.updateCalendarsHiddenInCalendarApp() }
+        #endif
         // Completed reminders are only fetched when shown.
         on([kShowCompletedReminders]) { [self] in model.eventCenter.refetchAll() }
         on([kMenuBarIconType, kShowMonthInIcon, kShowDayOfWeekInIcon, kShowMeetingIndicator, kHideIcon, kBaselineOffset]) { [self] in

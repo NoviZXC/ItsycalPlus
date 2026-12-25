@@ -123,9 +123,9 @@ static EventMaker EventMakerForEvent(EKEvent *event); // see below
         _filteredOverdueCandidates = @[];
         _previouslyFetchedDates = [NSMutableIndexSet new];
         _completedRemindersFirstSeen = [NSMutableDictionary new];
-        _queueWork = dispatch_queue_create("com.mowglii.Itsycal.queueWork", DISPATCH_QUEUE_SERIAL);
-        _queueIsol = dispatch_queue_create("com.mowglii.Itsycal.queueIsol", DISPATCH_QUEUE_SERIAL);
-        _queueIsol2 = dispatch_queue_create("com.mowglii.Itsycal.queueIsol2", DISPATCH_QUEUE_SERIAL);
+        _queueWork = dispatch_queue_create("com.hansquiroz.PetitCal.queueWork", DISPATCH_QUEUE_SERIAL);
+        _queueIsol = dispatch_queue_create("com.hansquiroz.PetitCal.queueIsol", DISPATCH_QUEUE_SERIAL);
+        _queueIsol2 = dispatch_queue_create("com.hansquiroz.PetitCal.queueIsol2", DISPATCH_QUEUE_SERIAL);
         _store = [EKEventStore new];
 #ifdef DEBUG
         // Sample data doesn't need access.
@@ -235,6 +235,10 @@ static EventMaker EventMakerForEvent(EKEvent *event); // see below
 }
 
 - (NSSet<NSString *> *)calendarsHiddenInCalendarApp {
+#ifdef APP_STORE
+    // The sandbox can't read Calendar's preferences.
+    return [NSSet set];
+#else
     if (![[NSUserDefaults standardUserDefaults] boolForKey:kFollowCalendarApp]) return [NSSet set];
     // Calendar keeps them in its own preferences, by window. EventKit
     // has no API for this. If the format ever changes, nothing is hidden.
@@ -249,6 +253,7 @@ static EventMaker EventMakerForEvent(EKEvent *event); // see below
         }
     }
     return hidden;
+#endif
 }
 
 - (void)updateCalendarsHiddenInCalendarApp {

@@ -1,6 +1,6 @@
 //
 //  EventText.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import AppKit

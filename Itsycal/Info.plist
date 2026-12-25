@@ -6,6 +6,8 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIconFile</key>
@@ -28,9 +30,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>io.github.novizxc.ItsycalPlus</string>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>petitcal</string>
 				<string>itsycalplus</string>
 			</array>
 		</dict>
@@ -38,23 +41,23 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.utilities</string>
+	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>ItsycalPlus uses AppleEvents to open your calendar app to the selected day. You can change this setting in System Settings › Privacy &amp; Security › Automation</string>
+	<string>Petit Cal uses AppleEvents to open your calendar app to the selected day. You can change this setting in System Settings › Privacy &amp; Security › Automation</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>ItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy &amp; Security › Calendars</string>
+	<string>Petit Cal is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy &amp; Security › Calendars</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>ItsycalPlus can display your reminders alongside your events. You can change this setting in System Settings › Privacy &amp; Security › Reminders</string>
+	<string>Petit Cal can display your reminders alongside your events. You can change this setting in System Settings › Privacy &amp; Security › Reminders</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2012 − 2026 mowglii.com</string>
+	<string>© 2026 Hans Quiroz. Based on Itsycal, © 2012 – 2026 Sanjay Madan.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUFeedURL</key>
-	<string>https://github.com/NoviZXC/ItsycalPlus/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/NoviZXC/PetitCal/releases/latest/download/appcast.xml</string>
 	<key>SUPromptUserOnFirstLaunch</key>
 	<true/>
 	<key>SUPublicEDKey</key>

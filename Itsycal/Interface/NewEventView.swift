@@ -1,6 +1,6 @@
 //
 //  NewEventView.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import SwiftUI
@@ -131,9 +131,14 @@ final class NewEvent {
         resetAlerts()
     }
 
-    /// The end for the default duration in Calendar's settings.
+    /// The end for the default duration in Calendar's settings. The sandbox
+    /// of the App Store version can't read them.
     private var defaultEnd: Date {
+        #if APP_STORE
+        let minutes: Int? = nil
+        #else
         let minutes = UserDefaults(suiteName: "com.apple.iCal")?.object(forKey: "Default duration in minutes for new event") as? Int
+        #endif
         return calendar.date(byAdding: .minute, value: minutes ?? 60, to: start) ?? start
     }
 

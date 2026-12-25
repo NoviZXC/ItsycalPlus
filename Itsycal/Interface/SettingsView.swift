@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  ItsycalPlus
+//  Petit Cal
 //
 
 import SwiftUI
@@ -153,7 +153,9 @@ private func label(_ key: String) -> String {
 
 private struct GeneralPane: View {
     @State private var preferences = Preferences.shared
+    #if !APP_STORE
     @State private var updater = Updater.shared
+    #endif
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
@@ -186,6 +188,7 @@ private struct GeneralPane: View {
             Section {
                 Toggle(L("Beep beep on the hour"), isOn: preferences.binding(bool: kBeepBeepOnTheHour))
             }
+            #if !APP_STORE
             Section {
                 Toggle(L("Check for updates every day"), isOn: Binding(get: { updater.checksAutomatically }, set: updater.setChecksAutomatically))
                 Toggle(L("Install updates without asking"), isOn: Binding(get: { updater.installsAutomatically }, set: updater.setInstallsAutomatically))
@@ -198,8 +201,9 @@ private struct GeneralPane: View {
                     }
                 }
             } footer: {
-                Text(L("Updates come from GitHub. ItsycalPlus doesn't connect to anything else.")).font(.callout).foregroundStyle(.secondary)
+                Text(L("Updates come from GitHub. Petit Cal doesn't connect to anything else.")).font(.callout).foregroundStyle(.secondary)
             }
+            #endif
         }
         // It can also be changed in System Settings.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
@@ -392,15 +396,17 @@ private struct EventsPane: View {
 
             if !hasCalendars {
                 Section {
-                    denied("Calendar access denied.\n\nItsycalPlus is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars", pane: "Calendars")
+                    denied("Calendar access denied.\n\nPetit Cal is more useful when it can display events from your calendars. You can change this setting in System Settings › Privacy & Security › Calendars", pane: "Calendars")
                 }
             }
+            #if !APP_STORE
             if hasCalendars {
                 Section {
                     Toggle(L("Hide the calendars I hide in Calendar"), isOn: preferences.binding(bool: kFollowCalendarApp))
                         .onChange(of: preferences.bool(kFollowCalendarApp)) { model.reload() }
                 }
             }
+            #endif
             ForEach(accounts) { account in
                 Section(account.name) {
                     ForEach(account.calendars, id: \.calendar.calendarIdentifier) { info in
@@ -457,7 +463,7 @@ private struct AboutPane: View {
             Section {
                 VStack(spacing: 6) {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 84, height: 84)
-                    Text(verbatim: "ItsycalPlus").font(.title2.weight(.semibold))
+                    Text(verbatim: "Petit Cal").font(.title2.weight(.semibold))
                     Text(version).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -465,13 +471,16 @@ private struct AboutPane: View {
             }
             Section {
                 LabeledContent(L("Help")) {
-                    Link("github.com/NoviZXC/ItsycalPlus", destination: Links.project)
+                    Link("github.com/NoviZXC/PetitCal", destination: Links.help)
+                }
+                LabeledContent(L("Privacy")) {
+                    Link(L("Privacy Policy"), destination: Links.privacy)
                 }
                 LabeledContent(L("Based on Itsycal by Sanjay Madan")) {
                     Link("mowglii.com", destination: Links.itsycal)
                 }
             } footer: {
-                Text(verbatim: "© 2012 – 2026 mowglii.com · MIT License").font(.callout).foregroundStyle(.secondary)
+                Text(verbatim: "© 2026 Hans Quiroz · © 2012 – 2026 Sanjay Madan · MIT License").font(.callout).foregroundStyle(.secondary)
             }
         }
     }

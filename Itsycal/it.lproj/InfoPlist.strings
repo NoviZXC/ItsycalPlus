@@ -1,5 +1,5 @@
-"NSAppleEventsUsageDescription" = "ItsycalPlus usa AppleEvents per aprire la tua app del calendario al giorno selezionato. È possibile modificare questa impostazione in Impostazioni di Sistema › Privacy e sicurezza › Automazione.";
+"NSAppleEventsUsageDescription" = "Petit Cal usa AppleEvents per aprire la tua app del calendario al giorno selezionato. È possibile modificare questa impostazione in Impostazioni di Sistema › Privacy e sicurezza › Automazione.";
 
-"NSCalendarsFullAccessUsageDescription" = "ItsycalPlus è più utile quando è in grado di visualizzare eventi dai calendari. È possibile modificare questa impostazione in Impostazioni di Sistema › Privacy e sicurezza › Calendari.";
+"NSCalendarsFullAccessUsageDescription" = "Petit Cal è più utile quando è in grado di visualizzare eventi dai calendari. È possibile modificare questa impostazione in Impostazioni di Sistema › Privacy e sicurezza › Calendari.";
 
-"NSRemindersFullAccessUsageDescription" = "ItsycalPlus può visualizzare i promemoria insieme agli eventi. È possibile modificare questa impostazione in Impostazioni di Sistema › Privacy e sicurezza › Promemoria";
+"NSRemindersFullAccessUsageDescription" = "Petit Cal può visualizzare i promemoria insieme agli eventi. È possibile modificare questa impostazione in Impostazioni di Sistema › Privacy e sicurezza › Promemoria";
