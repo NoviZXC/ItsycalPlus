@@ -471,7 +471,10 @@ private struct AboutPane: View {
             }
             Section {
                 LabeledContent(L("Help")) {
-                    Link("github.com/NoviZXC/PetitCal", destination: Links.project)
+                    Link("github.com/NoviZXC/PetitCal", destination: Links.help)
+                }
+                LabeledContent(L("Privacy")) {
+                    Link(L("Privacy Policy"), destination: Links.privacy)
                 }
                 LabeledContent(L("Based on Itsycal by Sanjay Madan")) {
                     Link("mowglii.com", destination: Links.itsycal)

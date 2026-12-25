@@ -86,6 +86,8 @@ Petit Cal je užitečnější, pokud může zobrazovat události z vašich kale
 "Go to date" = "Přejít na datum";
 "Help" = "Nápověda";
 "Help…" = "Nápověda…";
+"Privacy" = "Soukromí";
+"Privacy Policy" = "Zásady ochrany soukromí";
 "Hide icon" = "Skrýt ikonu";
 "Highlight:" = "Zvýraznit:";
 "Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "Petit Cal nemůže vytvořit novou událost, pokud nemáte oprávnění k úpravám alespoň v jednom kalendáři.";

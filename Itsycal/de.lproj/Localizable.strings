@@ -86,6 +86,8 @@ Petit Cal ist nützlicher, wenn es Ereignisse aus Ihren Kalendern anzeigen kann.
 "Go to date" = "Datum anzeigen";
 "Help" = "Hilfe";
 "Help…" = "Hilfe …";
+"Privacy" = "Datenschutz";
+"Privacy Policy" = "Datenschutzerklärung";
 "Hide icon" = "Menüleistensymbol verbergen";
 "Highlight:" = "Hervorheben:";
 "Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "Petit Cal kann kein neues Ereignis erstellen, wenn es keinen Kalender gibt, den Sie bearbeiten dürfen.";

@@ -86,6 +86,8 @@ Petit Cal is more useful when it can display events from your calendars. You can
 "Go to date" = "前往日期";
 "Help" = "帮助";
 "Help…" = "帮助…";
+"Privacy" = "隐私";
+"Privacy Policy" = "隐私政策";
 "Hide icon" = "隐藏图标";
 "Highlight:" = "高亮：";
 "Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "除非有至少一个有权限修改的日历，否则 Petit Cal 无法创建新事件。";

@@ -86,6 +86,8 @@ Petit Cal est plus utile quand il peut afficher les événements de vos calendri
 "Go to date" = "Aller à la date…";
 "Help" = "Aide";
 "Help…" = "Aide…";
+"Privacy" = "Confidentialité";
+"Privacy Policy" = "Politique de confidentialité";
 "Hide icon" = "Masquer l'icône";
 "Highlight:" = "Mettre en évidence :";
 "Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "Petit Cal ne peut pas créer de nouvel événement si vous ne possédez pas au moins un calendrier avec la permission de modification.";

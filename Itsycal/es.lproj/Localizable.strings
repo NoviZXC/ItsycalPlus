@@ -86,6 +86,8 @@ Petit Cal es más útil cuando puede mostrar los eventos de sus calendarios. Pue
 "Go to date" = "Ir a la fecha";
 "Help" = "Ayuda";
 "Help…" = "Ayuda…";
+"Privacy" = "Privacidad";
+"Privacy Policy" = "Política de privacidad";
 "Hide icon" = "Ocultar icono";
 "Highlight:" = "Resaltar:";
 "Petit Cal cannot create a new event unless there is at least one calendar you have permission to modify." = "Petit Cal no puede crear un nuevo evento si no hay al menos un calendario con permisos para ser modificado.";

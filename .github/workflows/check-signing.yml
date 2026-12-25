@@ -16,7 +16,8 @@ jobs:
       - name: Fail if signing settings were modified
         run: |
           if git diff origin/${{ github.base_ref }}...HEAD -- PetitCal.xcodeproj/project.pbxproj \
-            | grep -E '^\+.*(DEVELOPMENT_TEAM|DevelopmentTeam|ProvisioningStyle)'; then
+            | grep -E '^\+.*(DEVELOPMENT_TEAM|DevelopmentTeam|ProvisioningStyle)' \
+            | grep -v 'DEVELOPMENT_TEAM = "";'; then
             echo ""
             echo "ERROR: This PR modifies code signing settings in project.pbxproj."
             echo "Please revert those changes before submitting."

@@ -25,10 +25,20 @@ last=$(git describe --tags --abbrev=0 --match 'v*')
 project=PetitCal.xcodeproj/project.pbxproj
 # The project's name before 1.3.
 git cat-file -e "$last:$project" 2>/dev/null && old=$project || old=Itsycal.xcodeproj/project.pbxproj
-if (( $(build < $project) <= $(git show "$last:$old" | build) )); then
+new_build=$(build < $project)
+old_build=$(git show "$last:$old" | build)
+[[ -n $new_build && -n $old_build ]] || { echo "Can't read CURRENT_PROJECT_VERSION" >&2; exit 1 }
+if (( new_build <= old_build )); then
     echo "Raise CURRENT_PROJECT_VERSION: it has to be higher than in $last" >&2
     exit 1
 fi
+
+# The appcast and the app point here. A redirect from the old name isn't enough.
+repo=https://github.com/NoviZXC/PetitCal
+[[ $(curl -sI -o /dev/null -w '%{http_code}' $repo) == 200 ]] || {
+    echo "$repo doesn't exist yet: rename the repository first" >&2
+    exit 1
+}
 
 derived=$(mktemp -d)
 trap 'rm -rf "$derived"' EXIT
@@ -46,13 +56,11 @@ version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.pli
 minimum=$(plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist")
 name="PetitCal-$version-macOS$minimum.zip"
 update="PetitCal-$version-update.zip"
-mkdir -p dist
-rm -f "dist/$name" "dist/$name.sha256" "dist/$update" dist/appcast.xml
 ditto -c -k --keepParent "$app" "$derived/$name"
 mkdir "$derived/renamed"
 ditto "$app" "$derived/renamed/ItsycalPlus.app"
 ditto -c -k --keepParent "$derived/renamed/ItsycalPlus.app" "$derived/$update"
-# Check what people will get, before there's anything in dist to upload.
+# Check what people will get.
 for zip in $name $update; do
     ditto -x -k "$derived/$zip" "$derived/unpacked"
 done
@@ -60,8 +68,6 @@ for unpacked in "Petit Cal.app" ItsycalPlus.app; do
     xcrun stapler validate "$derived/unpacked/$unpacked"
     spctl --assess --type execute --verbose=2 "$derived/unpacked/$unpacked"
 done
-mv "$derived/$name" "dist/$name"
-(cd dist && shasum -a 256 "$name" > "$name.sha256")
 
 # Sparkle's tools, from the same release as the framework in the project.
 sparkle=$(plutil -extract CFBundleShortVersionString raw Itsycal/Frameworks/Sparkle.framework/Resources/Info.plist)
@@ -73,9 +79,13 @@ tar -xJf "$derived/sparkle.tar.xz" -C "$derived/sparkle"
 cp "$derived/$update" "$derived/updates/"
 cp "$notes" "$derived/updates/${update%.zip}.md"
 "$derived/sparkle/bin/generate_appcast" --account ItsycalPlus --maximum-deltas 0 --embed-release-notes \
-    --download-url-prefix "https://github.com/NoviZXC/PetitCal/releases/download/v$version/" \
-    --link https://github.com/NoviZXC/PetitCal/releases "$derived/updates"
+    --download-url-prefix "$repo/releases/download/v$version/" \
+    --link $repo/releases "$derived/updates"
 grep -q 'sparkle:edSignature=' "$derived/updates/appcast.xml"
-mv "$derived/$update" "dist/$update"
-cp "$derived/updates/appcast.xml" dist/appcast.xml
+
+# Only now, so dist never has part of a release.
+mkdir -p dist
+rm -f "dist/$name" "dist/$name.sha256" "dist/$update" dist/appcast.xml
+mv "$derived/$name" "$derived/$update" "$derived/updates/appcast.xml" dist/
+(cd dist && shasum -a 256 "$name" > "$name.sha256")
 echo "dist/$name"

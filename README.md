@@ -27,7 +27,7 @@ I'm [Hans Quiroz](https://hansquiroz.com), and I made Petit Cal because I wanted
 - A timer, week numbers, highlighted days, colored dots and three sizes.
 - Light and dark appearance, in English, Czech, French, German, Italian, Korean, Simplified Chinese and Spanish.
 - Updates itself from GitHub, if you want it to.
-- Private: your events stay on your Mac. Petit Cal only connects to GitHub, to look for new versions, and only if you allow it.
+- Private: your events stay on your Mac. Petit Cal only connects to GitHub, to look for new versions, and only if you allow it. See the [privacy policy](PRIVACY.md).
 
 | New event | Settings |
 |---|---|
@@ -45,7 +45,7 @@ I'm [Hans Quiroz](https://hansquiroz.com), and I made Petit Cal because I wanted
 
 I also reworded the Spanish translation, and added made-up events for trying the app without access to your calendars.
 
-In all, about 3,800 lines of Swift replaced about 10,000 lines of Objective-C.
+In all, about 4,100 lines of Swift replaced about 10,000 lines of Objective-C.
 
 **What comes from Itsycal:** reading and saving events and reminders, finding meeting links, and the timer, as well as most of the features and keyboard shortcuts. The event engine is almost untouched, so improvements to Itsycal can still be brought here.
 
