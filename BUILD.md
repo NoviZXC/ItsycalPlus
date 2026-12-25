@@ -22,6 +22,8 @@ Updates are signed with a private key that's in the Keychain of the Mac that mak
 
 The `PetitCalStore` target builds the version for the Mac App Store from the same code. It runs in the sandbox and leaves out what the sandbox or the store don't allow: updates with Sparkle, and following the calendars hidden in Calendar and its default duration for new events. It also leaves out what only makes sense outside the store: your own `beep.mp3` and the `itsycalplus://` address. In code, `APP_STORE` tells them apart. The target doesn't include `Updater.swift`, `Migration.swift` or `Sparkle.framework`, and has its own `Info-Store.plist` and `PetitCalStore.entitlements`. Both versions have the same bundle identifier, so macOS treats them as the same app: keep only one installed.
 
+`Design/AppStore` has the store's texts (`listing.md`) and screenshots, and `screenshots.sh`, which makes them from a debug build with made-up events.
+
 ### Sounds
 
 `Design/make-sounds.py` makes the alarm and the hourly beep.
