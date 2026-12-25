@@ -46,6 +46,8 @@ Task { @MainActor in
     let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
     let ids = Set(ws.map(\.0) + [CGWindowID(w.windowNumber)])
     let display = content.displays.first { $0.frame.intersects(u) }!
+    // What's outside the screen would be black in the picture.
+    guard display.frame.contains(bd) else { print("the background doesn't fit on the screen"); exit(1) }
     let cfg = SCStreamConfiguration(); cfg.width = 2560; cfg.height = 1600; cfg.showsCursor = false; cfg.captureResolution = .best
     cfg.sourceRect = bd.offsetBy(dx: -display.frame.minX, dy: -display.frame.minY)
     let img = try await SCScreenshotManager.captureImage(contentFilter: SCContentFilter(display: display, including: content.windows.filter { ids.contains($0.windowID) }), configuration: cfg)
